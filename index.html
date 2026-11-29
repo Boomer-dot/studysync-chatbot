@@ -91,8 +91,90 @@
       border-radius: 10px;
       margin-top: 12px;
       text-align: left;
-      max-height: 120px;
+      max-height: 100px;
       overflow-y: auto;
+    }
+
+    /* CUSTOM CHATBOT STYLES */
+    .chat-widget {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 350px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid #cbd5e0;
+      z-index: 1000;
+    }
+    .chat-header {
+      background: #2b6cb0;
+      color: white;
+      padding: 10px 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .api-bar {
+      background: #ebf8ff;
+      padding: 6px 10px;
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid #bee3f8;
+    }
+    .api-bar input {
+      padding: 5px 8px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+    .api-bar button {
+      width: auto;
+      margin: 0;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+    .chat-messages {
+      height: 240px;
+      overflow-y: auto;
+      padding: 10px;
+      font-size: 0.85rem;
+      background: #f7fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      text-align: left;
+    }
+    .message {
+      padding: 8px 12px;
+      border-radius: 8px;
+      max-width: 82%;
+      line-height: 1.4;
+      white-space: pre-wrap;
+    }
+    .message.bot { background: #e2e8f0; color: #102a43; align-self: flex-start; }
+    .message.user { background: #2b6cb0; color: white; align-self: flex-end; }
+    .chat-input-area {
+      display: flex;
+      padding: 8px;
+      background: white;
+      border-top: 1px solid #e2e8f0;
+    }
+    .chat-input-area input {
+      border: none;
+      padding: 8px;
+      font-size: 0.85rem;
+      outline: none;
+    }
+    .chat-input-area button {
+      width: 70px;
+      margin-top: 0;
+      padding: 8px;
+      font-size: 0.85rem;
     }
   </style>
 </head>
@@ -103,7 +185,6 @@
     <h1>StudySync</h1>
     <p class="subtitle">Study smarter. Stay balanced. Keep moving.</p>
 
-    <!-- LOGIN FORM -->
     <div id="login-section">
       <div class="form-group">
         <label>Email Address</label>
@@ -117,7 +198,6 @@
       <p class="toggle-text">New to StudySync? <span class="toggle-link" id="show-register">Create an account</span></p>
     </div>
 
-    <!-- REGISTRATION FORM -->
     <div id="register-section" class="hidden">
       <div class="form-group">
         <label>Full Name</label>
@@ -161,7 +241,6 @@
     <div class="profile-pill" id="user-badge">Loading profile...</div>
     <h2 id="welcome-heading" style="margin: 3px 0 8px 0; color: #102a43; font-size: 1.3rem;">Welcome back!</h2>
     
-    <!-- Daily Check-in Form -->
     <div class="wellness-box">
       <label style="margin-bottom: 6px; color: #2b6cb0;">📊 Log Today's Check-in</label>
       <div class="form-group" style="margin-bottom: 8px;">
@@ -185,7 +264,6 @@
       <button id="save-checkin-btn" style="margin-top: 2px; padding: 7px; font-size: 0.85rem;">Save Check-in</button>
     </div>
 
-    <!-- Wellness History Summary Box -->
     <div class="history-box">
       <label style="margin-bottom: 4px; color: #2b6cb0; font-size: 0.8rem;">📜 Recent Wellness History</label>
       <div id="wellness-history-list" style="font-size: 0.8rem; color: #486581;">Loading history...</div>
@@ -194,18 +272,26 @@
     <button class="logout-btn" id="logout-btn">Log Out</button>
   </div>
 
-  <!-- DIALOGFLOW MESSENGER -->
-  <div id="chatbot-container" class="hidden">
-    <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
-    <df-messenger
-      intent="WELCOME"
-      chat-title="StudySync"
-      agent-id="1a02b661-cb7a-4688-8875-45556004d39a"
-      language-code="en"
-    ></df-messenger>
+  <!-- CUSTOM GEMINI AI CHAT WIDGET -->
+  <div class="chat-widget hidden" id="chatbot-container">
+    <div class="chat-header">
+      <span>StudySync AI Companion</span>
+      <span id="key-status" style="font-size: 0.72rem; background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px;">Key Needed</span>
+    </div>
+    <div class="api-bar" id="api-bar">
+      <input type="password" id="api-key-input" placeholder="Paste Gemini API Key (saved privately)">
+      <button id="save-key-btn">Save</button>
+    </div>
+    <div class="chat-messages" id="chat-messages">
+      <div class="message bot">Hello! Enter your Gemini API key above to activate AI mode, then ask me anything or request a personalized study plan!</div>
+    </div>
+    <div class="chat-input-area">
+      <input type="text" id="chat-input" placeholder="Ask for a study plan or advice..." style="flex:1;">
+      <button id="chat-send-btn">Send</button>
+    </div>
   </div>
 
-  <!-- FIREBASE LOGIC -->
+  <!-- FIREBASE & GEMINI LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -224,6 +310,41 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
+
+    let currentUserData = { name: "Student", ageGroup: "16-17", gender: "Student", mood: "Normal", sleep: "6-7 hours" };
+
+    // Private API Key handling via browser localStorage
+    const apiKeyInput = document.getElementById('api-key-input');
+    const apiBar = document.getElementById('api-bar');
+    const keyStatus = document.getElementById('key-status');
+
+    function updateKeyUI() {
+      const savedKey = localStorage.getItem('studysync_gemini_key');
+      if (savedKey) {
+        apiBar.style.display = 'none';
+        keyStatus.textContent = 'AI Active ✓';
+      } else {
+        apiBar.style.display = 'flex';
+        keyStatus.textContent = 'Key Needed';
+      }
+    }
+    updateKeyUI();
+
+    document.getElementById('save-key-btn').onclick = () => {
+      const key = apiKeyInput.value.trim();
+      if (!key) return alert("Please paste a valid Gemini API key.");
+      localStorage.setItem('studysync_gemini_key', key);
+      apiKeyInput.value = '';
+      updateKeyUI();
+    };
+
+    // Click badge to reset/change key anytime
+    keyStatus.style.cursor = 'pointer';
+    keyStatus.title = 'Click to change API Key';
+    keyStatus.onclick = () => {
+      localStorage.removeItem('studysync_gemini_key');
+      updateKeyUI();
+    };
 
     const authCard = document.getElementById('auth-card');
     const dashboardCard = document.getElementById('dashboard-card');
@@ -261,10 +382,7 @@
       try {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
-
-        await setDoc(doc(db, "users", user.uid), {
-          name, email, ageGroup, gender, createdAt: new Date().toISOString()
-        });
+        await setDoc(doc(db, "users", user.uid), { name, email, ageGroup, gender, createdAt: new Date().toISOString() });
       } catch (error) {
         showError(error.message.replace("Firebase: ", ""));
       }
@@ -282,23 +400,26 @@
       }
     };
 
-    // Function to load and display user's past wellness history
     async function loadWellnessHistory(userId) {
       const historyContainer = document.getElementById('wellness-history-list');
-      historyContainer.innerHTML = 'Loading history...';
-
       try {
         const q = query(collection(db, "users", userId, "wellness_logs"), orderBy("timestamp", "desc"), limit(5));
         const querySnapshot = await getDocs(q);
 
         if (querySnapshot.empty) {
-          historyContainer.innerHTML = 'No check-ins yet. Save your first check-in above!';
+          historyContainer.innerHTML = 'No check-ins yet.';
           return;
         }
 
         let html = '<ul style="padding-left: 15px; margin: 0;">';
+        let isFirst = true;
         querySnapshot.forEach((docSnap) => {
           const data = docSnap.data();
+          if (isFirst) {
+            currentUserData.mood = data.mood;
+            currentUserData.sleep = data.sleepHours;
+            isFirst = false;
+          }
           const dateStr = new Date(data.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
           html += `<li style="margin-bottom: 3px;"><b>${dateStr}</b> — ${data.mood} (${data.sleepHours})</li>`;
         });
@@ -309,25 +430,84 @@
       }
     }
 
-    // Save Daily Wellness Check-in to Firestore & reload history
     document.getElementById('save-checkin-btn').onclick = async () => {
       const user = auth.currentUser;
       if (!user) return;
-
       const mood = document.getElementById('checkin-mood').value;
       const sleep = document.getElementById('checkin-sleep').value;
 
       try {
         await addDoc(collection(db, "users", user.uid, "wellness_logs"), {
-          mood: mood,
-          sleepHours: sleep,
-          timestamp: new Date().toISOString()
+          mood, sleepHours: sleep, timestamp: new Date().toISOString()
         });
         alert("Check-in saved successfully!");
-        loadWellnessHistory(user.uid); // Refresh the history list instantly
+        loadWellnessHistory(user.uid);
       } catch (err) {
         alert("Error saving check-in: " + err.message);
       }
+    };
+
+    // GEMINI CHAT INTEGRATION
+    async function callGeminiAPI(userMessage) {
+      const apiKey = localStorage.getItem('studysync_gemini_key');
+      if (!apiKey) {
+        alert("Please enter and save your Gemini API key in the top bar of the chat window first!");
+        return;
+      }
+
+      const chatMessages = document.getElementById('chat-messages');
+      
+      const userDiv = document.createElement('div');
+      userDiv.className = 'message user';
+      userDiv.textContent = userMessage;
+      chatMessages.appendChild(userDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      const botDiv = document.createElement('div');
+      botDiv.className = 'message bot';
+      botDiv.textContent = "Thinking...";
+      chatMessages.appendChild(botDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      const systemPrompt = `You are StudySync, an empathetic, intelligent academic and wellness chatbot. 
+      Student Profile: Name: ${currentUserData.name}, Age Group: ${currentUserData.ageGroup}, Gender: ${currentUserData.gender}.
+      Latest Wellness Status: Current Mood: ${currentUserData.mood}, Sleep last night: ${currentUserData.sleep}.
+      When asked for a study timetable or daily plan, adapt your response based on their sleep and mood. If they slept poorly or are stressed, suggest lighter study blocks, frequent breaks, and wellness care. Be concise, practical, and supportive.`;
+
+      try {
+        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [
+              { role: "user", parts: [{ text: systemPrompt + "\n\nStudent message: " + userMessage }] }
+            ]
+          })
+        });
+
+        const data = await response.json();
+        if (data.error) {
+          botDiv.textContent = "API Error: " + data.error.message;
+        } else {
+          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "I'm here to help you study smarter and stay balanced!";
+          botDiv.textContent = reply;
+        }
+      } catch (err) {
+        botDiv.textContent = "Network error connecting to Gemini.";
+      }
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    document.getElementById('chat-send-btn').onclick = () => {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      callGeminiAPI(text);
+    };
+
+    document.getElementById('chat-input').onkeypress = (e) => {
+      if (e.key === 'Enter') document.getElementById('chat-send-btn').click();
     };
 
     document.getElementById('logout-btn').onclick = () => signOut(auth);
@@ -341,11 +521,12 @@
         const docSnap = await getDoc(doc(db, "users", user.uid));
         if (docSnap.exists()) {
           const data = docSnap.data();
+          currentUserData.name = data.name;
+          currentUserData.ageGroup = data.ageGroup;
+          currentUserData.gender = data.gender;
           document.getElementById('welcome-heading').textContent = `Welcome back, ${data.name}!`;
           document.getElementById('user-badge').textContent = `${data.ageGroup} • ${data.gender}`;
         }
-
-        // Load the history when user logs in
         loadWellnessHistory(user.uid);
       } else {
         authCard.classList.remove('hidden');
