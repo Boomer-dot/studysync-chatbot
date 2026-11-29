@@ -19,50 +19,50 @@
     }
     .card {
       background: white;
-      padding: 35px 40px;
+      padding: 30px 35px;
       border-radius: 16px;
       box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      max-width: 440px;
+      max-width: 460px;
       width: 100%;
       text-align: center;
     }
-    h1 { color: #2b6cb0; margin: 0 0 8px 0; font-size: 2rem; }
-    .subtitle { color: #486581; font-size: 0.95rem; margin-bottom: 25px; }
-    .form-group { text-align: left; margin-bottom: 15px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; color: #334e68; margin-bottom: 5px; }
+    h1 { color: #2b6cb0; margin: 0 0 6px 0; font-size: 1.8rem; }
+    .subtitle { color: #486581; font-size: 0.9rem; margin-bottom: 20px; }
+    .form-group { text-align: left; margin-bottom: 12px; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; color: #334e68; margin-bottom: 4px; }
     input, select {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border: 1px solid #bcccdc;
       border-radius: 8px;
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       box-sizing: border-box;
       outline: none;
     }
     input:focus, select:focus { border-color: #2b6cb0; }
     button {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       background: #2b6cb0;
       color: white;
       border: none;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 10px;
+      margin-top: 8px;
       transition: background 0.2s;
     }
     button:hover { background: #2c5282; }
-    .toggle-text { margin-top: 16px; font-size: 0.9rem; color: #486581; }
+    .toggle-text { margin-top: 14px; font-size: 0.85rem; color: #486581; }
     .toggle-link { color: #2b6cb0; font-weight: 600; cursor: pointer; text-decoration: underline; }
-    .error-msg { color: #c53030; font-size: 0.85rem; margin-top: 10px; display: none; }
+    .error-msg { color: #c53030; font-size: 0.85rem; margin-top: 8px; display: none; }
     .hidden { display: none; }
     .logout-btn {
       background: #e2e8f0;
       color: #334e68;
       margin-top: 15px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
       padding: 8px;
     }
     .logout-btn:hover { background: #cbd5e0; }
@@ -70,19 +70,29 @@
       display: inline-block;
       background: #ebf8ff;
       color: #2b6cb0;
-      padding: 6px 14px;
+      padding: 5px 12px;
       border-radius: 20px;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       font-weight: 600;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     .wellness-box {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
-      padding: 15px;
+      padding: 12px 15px;
       border-radius: 10px;
-      margin-top: 15px;
+      margin-top: 12px;
       text-align: left;
+    }
+    .history-box {
+      background: #f0f4f8;
+      border: 1px solid #d9e2ec;
+      padding: 10px 15px;
+      border-radius: 10px;
+      margin-top: 12px;
+      text-align: left;
+      max-height: 120px;
+      overflow-y: auto;
     }
   </style>
 </head>
@@ -149,12 +159,13 @@
   <div class="card hidden" id="dashboard-card">
     <h1>StudySync</h1>
     <div class="profile-pill" id="user-badge">Loading profile...</div>
-    <h2 id="welcome-heading" style="margin: 5px 0 10px 0; color: #102a43; font-size: 1.4rem;">Welcome back!</h2>
+    <h2 id="welcome-heading" style="margin: 3px 0 8px 0; color: #102a43; font-size: 1.3rem;">Welcome back!</h2>
     
+    <!-- Daily Check-in Form -->
     <div class="wellness-box">
-      <label style="margin-bottom: 8px; color: #2b6cb0;">📊 Daily Wellness Check-in</label>
-      <div class="form-group" style="margin-bottom: 10px;">
-        <label style="font-size: 0.8rem;">How are you feeling today?</label>
+      <label style="margin-bottom: 6px; color: #2b6cb0;">📊 Log Today's Check-in</label>
+      <div class="form-group" style="margin-bottom: 8px;">
+        <label style="font-size: 0.78rem;">Current Mood:</label>
         <select id="checkin-mood">
           <option value="Calm & Focused">Calm & Focused</option>
           <option value="Stressed / Overwhelmed" selected>Stressed / Overwhelmed</option>
@@ -162,8 +173,8 @@
           <option value="Motivated">Motivated</option>
         </select>
       </div>
-      <div class="form-group" style="margin-bottom: 10px;">
-        <label style="font-size: 0.8rem;">Hours of sleep last night:</label>
+      <div class="form-group" style="margin-bottom: 8px;">
+        <label style="font-size: 0.78rem;">Sleep last night:</label>
         <select id="checkin-sleep">
           <option value="Less than 4 hours">Less than 4 hours ⚠️</option>
           <option value="5-6 hours" selected>5–6 hours</option>
@@ -171,7 +182,13 @@
           <option value="8+ hours">8+ hours</option>
         </select>
       </div>
-      <button id="save-checkin-btn" style="margin-top: 5px; padding: 8px; font-size: 0.9rem;">Update Wellness Status</button>
+      <button id="save-checkin-btn" style="margin-top: 2px; padding: 7px; font-size: 0.85rem;">Save Check-in</button>
+    </div>
+
+    <!-- Wellness History Summary Box -->
+    <div class="history-box">
+      <label style="margin-bottom: 4px; color: #2b6cb0; font-size: 0.8rem;">📜 Recent Wellness History</label>
+      <div id="wellness-history-list" style="font-size: 0.8rem; color: #486581;">Loading history...</div>
     </div>
 
     <button class="logout-btn" id="logout-btn">Log Out</button>
@@ -192,7 +209,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, addDoc, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCA-uHAkjddi8C7gbTsqdHU9pCYY63PMh4",
@@ -265,6 +282,34 @@
       }
     };
 
+    // Function to load and display user's past wellness history
+    async function loadWellnessHistory(userId) {
+      const historyContainer = document.getElementById('wellness-history-list');
+      historyContainer.innerHTML = 'Loading history...';
+
+      try {
+        const q = query(collection(db, "users", userId, "wellness_logs"), orderBy("timestamp", "desc"), limit(5));
+        const querySnapshot = await getDocs(q);
+
+        if (querySnapshot.empty) {
+          historyContainer.innerHTML = 'No check-ins yet. Save your first check-in above!';
+          return;
+        }
+
+        let html = '<ul style="padding-left: 15px; margin: 0;">';
+        querySnapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          const dateStr = new Date(data.timestamp).toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+          html += `<li style="margin-bottom: 3px;"><b>${dateStr}</b> — ${data.mood} (${data.sleepHours})</li>`;
+        });
+        html += '</ul>';
+        historyContainer.innerHTML = html;
+      } catch (err) {
+        historyContainer.innerHTML = 'Could not load history.';
+      }
+    }
+
+    // Save Daily Wellness Check-in to Firestore & reload history
     document.getElementById('save-checkin-btn').onclick = async () => {
       const user = auth.currentUser;
       if (!user) return;
@@ -278,7 +323,8 @@
           sleepHours: sleep,
           timestamp: new Date().toISOString()
         });
-        alert("Wellness check-in saved successfully!");
+        alert("Check-in saved successfully!");
+        loadWellnessHistory(user.uid); // Refresh the history list instantly
       } catch (err) {
         alert("Error saving check-in: " + err.message);
       }
@@ -298,6 +344,9 @@
           document.getElementById('welcome-heading').textContent = `Welcome back, ${data.name}!`;
           document.getElementById('user-badge').textContent = `${data.ageGroup} • ${data.gender}`;
         }
+
+        // Load the history when user logs in
+        loadWellnessHistory(user.uid);
       } else {
         authCard.classList.remove('hidden');
         dashboardCard.classList.add('hidden');
