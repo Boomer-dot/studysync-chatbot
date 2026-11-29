@@ -61,7 +61,7 @@
     .logout-btn {
       background: #e2e8f0;
       color: #334e68;
-      margin-top: 20px;
+      margin-top: 15px;
       font-size: 0.9rem;
       padding: 8px;
     }
@@ -74,7 +74,15 @@
       border-radius: 20px;
       font-size: 0.85rem;
       font-weight: 600;
-      margin-bottom: 15px;
+      margin-bottom: 10px;
+    }
+    .wellness-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      text-align: left;
     }
   </style>
 </head>
@@ -137,14 +145,35 @@
     <p class="error-msg" id="auth-error"></p>
   </div>
 
-  <!-- DASHBOARD CARD (Shown after Login) -->
+  <!-- DASHBOARD CARD (Shown after Login with Wellness Check-in) -->
   <div class="card hidden" id="dashboard-card">
     <h1>StudySync</h1>
     <div class="profile-pill" id="user-badge">Loading profile...</div>
-    <h2 id="welcome-heading" style="margin: 5px 0 12px 0; color: #102a43;">Welcome back!</h2>
-    <p style="line-height: 1.6; color: #486581;">
-      Your personalized academic and wellness companion is ready. Click the chat icon in the bottom-right corner to organize your daily study schedule, track your mood, or manage academic stress.
-    </p>
+    <h2 id="welcome-heading" style="margin: 5px 0 10px 0; color: #102a43; font-size: 1.4rem;">Welcome back!</h2>
+    
+    <div class="wellness-box">
+      <label style="margin-bottom: 8px; color: #2b6cb0;">📊 Daily Wellness Check-in</label>
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label style="font-size: 0.8rem;">How are you feeling today?</label>
+        <select id="checkin-mood">
+          <option value="Calm & Focused">Calm & Focused</option>
+          <option value="Stressed / Overwhelmed" selected>Stressed / Overwhelmed</option>
+          <option value="Exhausted / Tired">Exhausted / Tired</option>
+          <option value="Motivated">Motivated</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom: 10px;">
+        <label style="font-size: 0.8rem;">Hours of sleep last night:</label>
+        <select id="checkin-sleep">
+          <option value="Less than 4 hours">Less than 4 hours ⚠️</option>
+          <option value="5-6 hours" selected>5–6 hours</option>
+          <option value="7-8 hours">7–8 hours (Optimal)</option>
+          <option value="8+ hours">8+ hours</option>
+        </select>
+      </div>
+      <button id="save-checkin-btn" style="margin-top: 5px; padding: 8px; font-size: 0.9rem;">Update Wellness Status</button>
+    </div>
+
     <button class="logout-btn" id="logout-btn">Log Out</button>
   </div>
 
@@ -159,11 +188,11 @@
     ></df-messenger>
   </div>
 
-  <!-- FIREBASE SDK & AUTH LOGIC -->
+  <!-- FIREBASE SDK & APP LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, addTag, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCA-uHAkjddi8C7gbTsqdHU9pCYY63PMh4",
@@ -179,7 +208,6 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // UI Elements
     const authCard = document.getElementById('auth-card');
     const dashboardCard = document.getElementById('dashboard-card');
     const chatbotContainer = document.getElementById('chatbot-container');
@@ -187,7 +215,6 @@
     const registerSection = document.getElementById('register-section');
     const errorMsg = document.getElementById('auth-error');
 
-    // Toggle between Login and Register
     document.getElementById('show-register').onclick = () => {
       loginSection.classList.add('hidden');
       registerSection.classList.remove('hidden');
@@ -205,7 +232,6 @@
       errorMsg.style.display = 'block';
     }
 
-    // Register User
     document.getElementById('register-btn').onclick = async () => {
       const name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim();
@@ -213,35 +239,24 @@
       const ageGroup = document.getElementById('reg-age').value;
       const gender = document.getElementById('reg-gender').value;
 
-      if (!name || !email || !password) {
-        return showError("Please fill in all required fields.");
-      }
+      if (!name || !email || !password) return showError("Please fill in all required fields.");
 
       try {
         const userCredential = await createUserWithEmailAndPassword(auth, email, password);
         const user = userCredential.user;
 
-        // Save profile details (Name, Age Group, Gender) in Firestore
         await setDoc(doc(db, "users", user.uid), {
-          name: name,
-          email: email,
-          ageGroup: ageGroup,
-          gender: gender,
-          createdAt: new Date().toISOString()
+          name, email, ageGroup, gender, createdAt: new Date().toISOString()
         });
       } catch (error) {
         showError(error.message.replace("Firebase: ", ""));
       }
     };
 
-    // Login User
     document.getElementById('login-btn').onclick = async () => {
       const email = document.getElementById('login-email').value.trim();
       const password = document.getElementById('login-password').value;
-
-      if (!email || !password) {
-        return showError("Please enter both email and password.");
-      }
+      if (!email || !password) return showError("Please enter both email and password.");
 
       try {
         await signInWithEmailAndPassword(auth, email, password);
@@ -250,17 +265,34 @@
       }
     };
 
-    // Logout User
+    // Save Daily Wellness Check-in to Firestore
+    document.getElementById('save-checkin-btn').onclick = async () => {
+      const user = auth.currentUser;
+      if (!user) return;
+
+      const mood = document.getElementById('checkin-mood').value;
+      const sleep = document.getElementById('checkin-sleep').value;
+
+      try {
+        await addDoc(collection(db, "users", user.uid, "wellness_logs"), {
+          mood: mood,
+          sleepHours: sleep,
+          timestamp: new Date().toISOString()
+        });
+        alert("Wellness check-in saved successfully! The chatbot can now adapt to your current state.");
+      } catch (err) {
+        alert("Error saving check-in: " + err.message);
+      }
+    };
+
     document.getElementById('logout-btn').onclick = () => signOut(auth);
 
-    // Monitor Auth State
     onAuthStateChanged(auth, async (user) => {
       if (user) {
         authCard.classList.add('hidden');
         dashboardCard.classList.remove('hidden');
         chatbotContainer.classList.remove('hidden');
 
-        // Fetch user profile from Firestore
         const docSnap = await getDoc(doc(db, "users", user.uid));
         if (docSnap.exists()) {
           const data = docSnap.data();
