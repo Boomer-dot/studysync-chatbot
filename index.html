@@ -88,7 +88,7 @@
 </head>
 <body>
 
-  <!-- AUTHENTICATION CARD (Login & Register) -->
+  <!-- AUTHENTICATION CARD -->
   <div class="card" id="auth-card">
     <h1>StudySync</h1>
     <p class="subtitle">Study smarter. Stay balanced. Keep moving.</p>
@@ -145,7 +145,7 @@
     <p class="error-msg" id="auth-error"></p>
   </div>
 
-  <!-- DASHBOARD CARD (Shown after Login with Wellness Check-in) -->
+  <!-- DASHBOARD CARD -->
   <div class="card hidden" id="dashboard-card">
     <h1>StudySync</h1>
     <div class="profile-pill" id="user-badge">Loading profile...</div>
@@ -177,7 +177,7 @@
     <button class="logout-btn" id="logout-btn">Log Out</button>
   </div>
 
-  <!-- DIALOGFLOW MESSENGER (Hidden until logged in) -->
+  <!-- DIALOGFLOW MESSENGER -->
   <div id="chatbot-container" class="hidden">
     <script src="https://www.gstatic.com/dialogflow-console/fast/messenger/bootstrap.js?v=1"></script>
     <df-messenger
@@ -188,11 +188,11 @@
     ></df-messenger>
   </div>
 
-  <!-- FIREBASE SDK & APP LOGIC -->
+  <!-- FIREBASE LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, setDoc, getDoc, collection, addTag, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, doc, setDoc, getDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCA-uHAkjddi8C7gbTsqdHU9pCYY63PMh4",
@@ -265,7 +265,6 @@
       }
     };
 
-    // Save Daily Wellness Check-in to Firestore
     document.getElementById('save-checkin-btn').onclick = async () => {
       const user = auth.currentUser;
       if (!user) return;
@@ -279,7 +278,7 @@
           sleepHours: sleep,
           timestamp: new Date().toISOString()
         });
-        alert("Wellness check-in saved successfully! The chatbot can now adapt to your current state.");
+        alert("Wellness check-in saved successfully!");
       } catch (err) {
         alert("Error saving check-in: " + err.message);
       }
