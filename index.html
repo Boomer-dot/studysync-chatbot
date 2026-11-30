@@ -95,7 +95,7 @@
       overflow-y: auto;
     }
 
-    /* CUSTOM CHATBOT STYLES */
+    /* CUSTOM SMART CHATBOT STYLES */
     .chat-widget {
       position: fixed;
       bottom: 20px;
@@ -113,33 +113,35 @@
     .chat-header {
       background: #2b6cb0;
       color: white;
-      padding: 10px 12px;
+      padding: 11px 14px;
       font-weight: 600;
       font-size: 0.95rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .api-bar {
-      background: #ebf8ff;
-      padding: 6px 10px;
+    .quick-chips {
       display: flex;
-      gap: 6px;
+      gap: 5px;
+      padding: 7px 10px;
+      background: #ebf8ff;
+      overflow-x: auto;
       border-bottom: 1px solid #bee3f8;
     }
-    .api-bar input {
-      padding: 5px 8px;
-      font-size: 0.78rem;
-      border-radius: 6px;
+    .chip {
+      background: white;
+      color: #2b6cb0;
+      border: 1px solid #90cdf4;
+      border-radius: 14px;
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      white-space: nowrap;
+      font-weight: 600;
     }
-    .api-bar button {
-      width: auto;
-      margin: 0;
-      padding: 5px 10px;
-      font-size: 0.78rem;
-    }
+    .chip:hover { background: #2b6cb0; color: white; }
     .chat-messages {
-      height: 240px;
+      height: 250px;
       overflow-y: auto;
       padding: 10px;
       font-size: 0.85rem;
@@ -151,9 +153,9 @@
     }
     .message {
       padding: 8px 12px;
-      border-radius: 8px;
-      max-width: 82%;
-      line-height: 1.4;
+      border-radius: 10px;
+      max-width: 84%;
+      line-height: 1.45;
       white-space: pre-wrap;
     }
     .message.bot { background: #e2e8f0; color: #102a43; align-self: flex-start; }
@@ -272,26 +274,27 @@
     <button class="logout-btn" id="logout-btn">Log Out</button>
   </div>
 
-  <!-- CUSTOM GEMINI AI CHAT WIDGET -->
+  <!-- SMART ADAPTIVE CHAT WIDGET -->
   <div class="chat-widget hidden" id="chatbot-container">
     <div class="chat-header">
-      <span>StudySync AI Companion</span>
-      <span id="key-status" style="font-size: 0.72rem; background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px;">Key Needed</span>
+      <span>StudySync Smart Companion</span>
+      <span style="font-size: 0.72rem; background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px;">Wellness Synced ✓</span>
     </div>
-    <div class="api-bar" id="api-bar">
-      <input type="password" id="api-key-input" placeholder="Paste Gemini API Key (saved privately)">
-      <button id="save-key-btn">Save</button>
+    <div class="quick-chips">
+      <span class="chip" onclick="sendQuick('Make my study timetable')">📅 Study Plan</span>
+      <span class="chip" onclick="sendQuick('I am feeling stressed about exams')">🧘 Stress Help</span>
+      <span class="chip" onclick="sendQuick('Give me focus tips')">⚡ Focus Tips</span>
     </div>
     <div class="chat-messages" id="chat-messages">
-      <div class="message bot">Hello! Enter your Gemini API key above to activate AI mode, then ask me anything or request a personalized study plan!</div>
+      <div class="message bot">Hi! I'm synced with your wellness check-ins. Ask me for a custom study timetable, exam tips, or help managing stress!</div>
     </div>
     <div class="chat-input-area">
-      <input type="text" id="chat-input" placeholder="Ask for a study plan or advice..." style="flex:1;">
+      <input type="text" id="chat-input" placeholder="Ask anything (e.g., Plan Maths & Physics)..." style="flex:1;">
       <button id="chat-send-btn">Send</button>
     </div>
   </div>
 
-  <!-- FIREBASE & GEMINI LOGIC -->
+  <!-- FIREBASE & SMART ADAPTIVE LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -311,40 +314,7 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let currentUserData = { name: "Student", ageGroup: "16-17", gender: "Student", mood: "Normal", sleep: "6-7 hours" };
-
-    // Private API Key handling via browser localStorage
-    const apiKeyInput = document.getElementById('api-key-input');
-    const apiBar = document.getElementById('api-bar');
-    const keyStatus = document.getElementById('key-status');
-
-    function updateKeyUI() {
-      const savedKey = localStorage.getItem('studysync_gemini_key');
-      if (savedKey) {
-        apiBar.style.display = 'none';
-        keyStatus.textContent = 'AI Active ✓';
-      } else {
-        apiBar.style.display = 'flex';
-        keyStatus.textContent = 'Key Needed';
-      }
-    }
-    updateKeyUI();
-
-    document.getElementById('save-key-btn').onclick = () => {
-      const key = apiKeyInput.value.trim();
-      if (!key) return alert("Please paste a valid Gemini API key.");
-      localStorage.setItem('studysync_gemini_key', key);
-      apiKeyInput.value = '';
-      updateKeyUI();
-    };
-
-    // Click badge to reset/change key anytime
-    keyStatus.style.cursor = 'pointer';
-    keyStatus.title = 'Click to change API Key';
-    keyStatus.onclick = () => {
-      localStorage.removeItem('studysync_gemini_key');
-      updateKeyUI();
-    };
+    let currentUserData = { name: "Student", ageGroup: "16-17", gender: "Student", mood: "Stressed / Overwhelmed", sleep: "5-6 hours" };
 
     const authCard = document.getElementById('auth-card');
     const dashboardCard = document.getElementById('dashboard-card');
@@ -440,26 +410,71 @@
         await addDoc(collection(db, "users", user.uid, "wellness_logs"), {
           mood, sleepHours: sleep, timestamp: new Date().toISOString()
         });
-        alert("Check-in saved successfully!");
+        alert("Check-in saved! Chatbot is now updated with your latest mood & sleep.");
         loadWellnessHistory(user.uid);
       } catch (err) {
         alert("Error saving check-in: " + err.message);
       }
     };
 
-    // GEMINI CHAT INTEGRATION
-    async function callGeminiAPI(userMessage) {
-      const apiKey = localStorage.getItem('studysync_gemini_key');
-      if (!apiKey) {
-        alert("Please enter and save your Gemini API key in the top bar of the chat window first!");
-        return;
+    // SMART WELLNESS-AWARE RESPONSE GENERATOR (No External API Key Needed)
+    function generateSmartResponse(input) {
+      const text = input.toLowerCase();
+      const { name, mood, sleep, ageGroup } = currentUserData;
+      const isLowSleep = sleep.includes("Less than 4") || sleep.includes("5-6");
+      const isStressed = mood.includes("Stressed") || mood.includes("Exhausted");
+
+      // Detect subjects mentioned by the student
+      const subjects = [];
+      if (text.includes("math")) subjects.push("Mathematics");
+      if (text.includes("physic")) subjects.push("Physics");
+      if (text.includes("chem")) subjects.push("Chemistry");
+      if (text.includes("bio")) subjects.push("Biology");
+      if (text.includes("english")) subjects.push("English");
+      if (text.includes("histor") || text.includes("sst")) subjects.push("History / SST");
+      if (text.includes("code") || text.includes("coding") || text.includes("cs") || text.includes("computer")) subjects.push("Computer Science");
+      const sub1 = subjects[0] || "Core Subject 1 (Hardest Topic)";
+      const sub2 = subjects[1] || "Core Subject 2 (Revision & Practice)";
+
+      // 1. Greeting
+      if (text.match(/^(hi|hello|hey|namaste|yo)\b/)) {
+        return `Hey ${name}! 👋 I see you're currently feeling "${mood}" with ${sleep} of sleep. How would you like to structure your study session today?`;
       }
 
+      // 2. Study Timetable / Schedule / Plan
+      if (text.includes("timetable") || text.includes("schedule") || text.includes("plan") || text.includes("study") || subjects.length > 0) {
+        if (isLowSleep || isStressed) {
+          return `📅 **Gentle Recovery Study Plan for ${name}**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Block 1 (35 mins):** ${sub1} — Keep it light: read summaries or solve 5 easy questions.\n• **Break (15 mins):** Step away from screens, drink water, stretch.\n• **Block 2 (30 mins):** ${sub2} — Quick flashcards or active recall.\n• **Power Down:** Since you had ${sleep}, avoid late-night cramming and aim for 7.5+ hours of sleep tonight!`;
+        } else {
+          return `🚀 **High-Focus Study Plan for ${name}**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Deep Work 1 (50 mins):** ${sub1} — Tackle tough numericals or new chapters while energy is peak.\n• **Break (10 mins):** Walk around, no phone scrolling.\n• **Deep Work 2 (50 mins):** ${sub2} — Timed practice test / past paper questions.\n• **Review (20 mins):** Summarize key formulas & mistakes before wrapping up.`;
+        }
+      }
+
+      // 3. Stress / Anxiety / Overwhelmed / Tired
+      if (text.includes("stress") || text.includes("anxious") || text.includes("overwhelm") || text.includes("tired") || text.includes("sad") || text.includes("demotivated") || text.includes("burnout")) {
+        return `Take a deep breath, ${name}. 💙 Feeling ${mood.toLowerCase()} is completely normal for ${ageGroup} students.\n\nTry the **5-Minute Rule**: Tell yourself you will only study one small sub-topic for 5 minutes. Once you start, the mental resistance drops. Also, prioritize rest tonight since you logged ${sleep}.`;
+      }
+
+      // 4. Focus / Procrastination / Distraction
+      if (text.includes("focus") || text.includes("concentrat") || text.includes("distract") || text.includes("procrastinat") || text.includes("phone")) {
+        return `⚡ **Quick Focus Reset for ${name}:**\n1. Put your phone in another room or on Do Not Disturb for just 25 minutes (Pomodoro).\n2. Keep a blank sheet nearby—whenever a random thought pops up, write it down instead of checking it.\n3. Start with ${sub1} for 25 mins, then reward yourself with a 5-min break!`;
+      }
+
+      // 5. Sleep / Health
+      if (text.includes("sleep") || text.includes("rest") || text.includes("tired")) {
+        return `You logged **${sleep}** last night. Memory consolidation happens during deep sleep—studying without rest reduces retention by almost 40%. If you're exhausted right now, take a 20-minute power nap (not longer!) before your next study block.`;
+      }
+
+      // 6. Smart Contextual Fallback (Never a generic "I didn't understand")
+      return `Got it, ${name}! Keeping your current status in mind (**${mood}**, **${sleep}**), here is what I suggest:\n\nBreak "${input}" into one small 30-minute task right now. If you'd like a full time-blocked schedule, just tell me which subjects you want to cover today!`;
+    }
+
+    function handleUserMessage(text) {
       const chatMessages = document.getElementById('chat-messages');
-      
+
       const userDiv = document.createElement('div');
       userDiv.className = 'message user';
-      userDiv.textContent = userMessage;
+      userDiv.textContent = text;
       chatMessages.appendChild(userDiv);
       chatMessages.scrollTop = chatMessages.scrollHeight;
 
@@ -469,41 +484,20 @@
       chatMessages.appendChild(botDiv);
       chatMessages.scrollTop = chatMessages.scrollHeight;
 
-      const systemPrompt = `You are StudySync, an empathetic, intelligent academic and wellness chatbot. 
-      Student Profile: Name: ${currentUserData.name}, Age Group: ${currentUserData.ageGroup}, Gender: ${currentUserData.gender}.
-      Latest Wellness Status: Current Mood: ${currentUserData.mood}, Sleep last night: ${currentUserData.sleep}.
-      When asked for a study timetable or daily plan, adapt your response based on their sleep and mood. If they slept poorly or are stressed, suggest lighter study blocks, frequent breaks, and wellness care. Be concise, practical, and supportive.`;
-
-      try {
-        const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [
-              { role: "user", parts: [{ text: systemPrompt + "\n\nStudent message: " + userMessage }] }
-            ]
-          })
-        });
-
-        const data = await response.json();
-        if (data.error) {
-          botDiv.textContent = "API Error: " + data.error.message;
-        } else {
-          const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "I'm here to help you study smarter and stay balanced!";
-          botDiv.textContent = reply;
-        }
-      } catch (err) {
-        botDiv.textContent = "Network error connecting to Gemini.";
-      }
-      chatMessages.scrollTop = chatMessages.scrollHeight;
+      setTimeout(() => {
+        botDiv.textContent = generateSmartResponse(text);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }, 450);
     }
+
+    window.sendQuick = (text) => handleUserMessage(text);
 
     document.getElementById('chat-send-btn').onclick = () => {
       const input = document.getElementById('chat-input');
       const text = input.value.trim();
       if (!text) return;
       input.value = '';
-      callGeminiAPI(text);
+      handleUserMessage(text);
     };
 
     document.getElementById('chat-input').onkeypress = (e) => {
