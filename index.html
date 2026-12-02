@@ -417,12 +417,53 @@
       }
     };
 
-    // SMART WELLNESS-AWARE RESPONSE GENERATOR (No External API Key Needed)
+    // SMART ADAPTIVE WELLNESS-AWARE RESPONSE GENERATOR
     function generateSmartResponse(input) {
       const text = input.toLowerCase();
       const { name, mood, sleep, ageGroup } = currentUserData;
       const isLowSleep = sleep.includes("Less than 4") || sleep.includes("5-6");
       const isStressed = mood.includes("Stressed") || mood.includes("Exhausted");
+
+      // Detect study style (Coaching vs Tuition vs Self-Study)
+      let studyMode = "Self-Study & Practice";
+      if (text.includes("coaching")) studyMode = "Coaching Institute Student";
+      if (text.includes("tuition") || text.includes("classes")) studyMode = "Tuition Student";
+
+      // Detect subjects or topics
+      const subjects = [];
+      if (text.includes("math") || text.includes("trigonometr") || text.includes("jee")) subjects.push("Trigonometry");
+      if (text.includes("physic")) subjects.push("Physics");
+      if (text.includes("chem")) subjects.push("Chemistry");
+
+      const sub1 = subjects[0] || "Your Target Chapter";
+
+      // 1. Greeting
+      if (text.match(/^(hi|hello|hey|namaste|yo)\b/)) {
+        return `Hey ${name}! 👋 I see you're currently feeling "${mood}" with ${sleep} of sleep. How are you planning your study sessions today?`;
+      }
+
+      // 2. Tailoring Request (Smart & Flexible based on Self-Study / Tuition / Coaching)
+      if (text.includes("tailor") || text.includes("custom") || text.includes("detail") || text.includes("more") || text.includes("specific")) {
+        return `🎯 **Tailored 7-Day Milestone Plan for ${name}**\n(Customized for your test next week & ${mood.toLowerCase()})\n\nSince you are managing your prep (${studyMode}), here is a flexible daily breakdown:\n\n• **Days 1–3 (Core Concepts & Formula Mastery):** Dedicate 1.5 hours daily to study theory and standard problem types for ${sub1}.\n• **Days 4–5 (Targeted Practice):** Solve previous years' questions or chapter practice exercises.\n• **Day 6 (Weak Area Review):** Re-attempt mistakes and clear doubts.\n• **Day 7 (Light Revision):** Quick formula check. Avoid heavy cramming!\n\n*Since you logged ${sleep}, let's keep it balanced so you stay fresh for the test.*`;
+      }
+
+      // 3. Study Timetable / Schedule / Plan
+      if (text.includes("timetable") || text.includes("schedule") || text.includes("plan") || text.includes("study") || text.includes("jee") || text.includes("trigonometr") || subjects.length > 0) {
+        if (isLowSleep || isStressed) {
+          return `📚 **Flexible Study Block (${sub1})**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Block 1 (40 mins):** Concept review & solving 10 practice problems.\n• **Break (15 mins):** Hydrate and rest your eyes.\n• **Block 2 (30 mins):** Quick error-checking and formula revision.\n• **Note:** Don't push too hard tonight. Good rest is essential for retention!`;
+        } else {
+          return `🚀 **High-Focus Study Block (${sub1})**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Deep Work 1 (50 mins):** Uninterrupted problem-solving.\n• **Break (10 mins):** Quick stretch.\n• **Deep Work 2 (50 mins):** Advanced practice questions.\n• **Review (15 mins):** Summarize key takeaways.`;
+        }
+      }
+
+      // 4. Stress / Anxiety
+      if (text.includes("stress") || text.includes("anxious") || text.includes("overwhelm") || text.includes("tired")) {
+        return `Take a deep breath, ${name}. 💙 Whether you're doing self-study or classes, feeling ${mood.toLowerCase()} is normal. Break your goal into a tiny 25-minute task right now—you'll feel much better once you start!`;
+      }
+
+      // 5. Smart Adaptive Fallback
+      return `I hear you, ${name}! Let's make sure this fits your exact setup. Are you preparing via self-study, tuition, or coaching, and how many hours can you dedicate today?`;
+    }
 
       // Detect subjects mentioned by the student
       const subjects = [];
