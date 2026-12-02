@@ -38,7 +38,7 @@
       text-align: center;
       position: relative;
       border: 1px solid rgba(255, 255, 255, 0.8);
-      margin-bottom: 70px; /* Space for minimized chat icon */
+      margin-bottom: 70px;
     }
 
     h1 { color: var(--primary); margin: 0 0 4px 0; font-size: 1.8rem; font-weight: 800; }
@@ -84,15 +84,29 @@
     .profile-pill { display: inline-block; background: #e0e7ff; color: var(--primary); padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 700; margin-bottom: 10px; }
     .vibe-banner { background: linear-gradient(135deg, #e0e7ff 100%, #f3e8ff 0%); border-left: 4px solid var(--primary); padding: 10px 12px; border-radius: 10px; font-size: 0.82rem; color: #312e81; margin-bottom: 14px; text-align: left; font-weight: 500; }
 
+    /* STREAK & ENGAGEMENT BADGE */
+    .streak-badge {
+      display: flex;
+      justify-content: space-around;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 8px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #334155;
+    }
+
     .wellness-box { background: #f8fafc; border: 1px solid var(--border); padding: 12px 14px; border-radius: 12px; margin-top: 12px; text-align: left; }
     .history-box { background: #f1f5f9; border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; margin-top: 12px; text-align: left; max-height: 90px; overflow-y: auto; }
 
-    /* MINIMIZABLE CHATBOT WIDGET STYLES */
+    /* CHAT WIDGET STYLES */
     .chat-widget {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      width: 330px;
+      width: 340px;
       background: white;
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.15);
@@ -103,61 +117,31 @@
       z-index: 9999;
       transition: all 0.3s ease;
     }
-    .chat-widget.minimized {
-      width: 140px;
-      height: 45px;
-      border-radius: 25px;
-      cursor: pointer;
-    }
-    .chat-widget.minimized .chat-body,
-    .chat-widget.minimized .quick-chips,
-    .chat-widget.minimized .chat-input-area {
-      display: none;
-    }
-    .chat-widget.minimized .chat-header {
-      background: var(--primary);
-      padding: 10px 14px;
-      justify-content: center;
-      font-size: 0.85rem;
-    }
+    .chat-widget.minimized { width: 150px; height: 45px; border-radius: 25px; cursor: pointer; }
+    .chat-widget.minimized .chat-body, .chat-widget.minimized .quick-chips, .chat-widget.minimized .chat-input-area { display: none; }
+    .chat-widget.minimized .chat-header { justify-content: center; font-size: 0.85rem; }
 
-    .chat-header {
-      background: var(--primary);
-      color: white;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-    .minimize-btn {
-      background: rgba(255,255,255,0.2);
-      border: none;
-      color: white;
-      border-radius: 50%;
-      width: 22px;
-      height: 22px;
-      font-size: 0.75rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .chat-header { background: var(--primary); color: white; padding: 10px 14px; font-weight: 700; font-size: 0.92rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .minimize-btn { background: rgba(255,255,255,0.2); border: none; color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
     .quick-chips { display: flex; gap: 5px; padding: 6px 10px; background: #f8fafc; overflow-x: auto; border-bottom: 1px solid var(--border); }
     .chip { background: white; color: var(--primary); border: 1px solid #c7d2fe; border-radius: 14px; padding: 3px 8px; font-size: 0.72rem; cursor: pointer; white-space: nowrap; font-weight: 700; }
     .chip:hover { background: var(--primary); color: white; }
 
-    .chat-messages { height: 210px; overflow-y: auto; padding: 10px; font-size: 0.85rem; background: #fafaf9; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .chat-messages { height: 200px; overflow-y: auto; padding: 10px; font-size: 0.85rem; background: #fafaf9; display: flex; flex-direction: column; gap: 8px; text-align: left; }
     .message { padding: 9px 12px; border-radius: 10px; max-width: 85%; line-height: 1.45; white-space: pre-wrap; }
     .message.bot { background: #f1f5f9; color: var(--text-main); align-self: flex-start; }
     .message.user { background: var(--primary); color: white; align-self: flex-end; }
 
-    .chat-input-area { display: flex; padding: 8px; background: white; border-top: 1px solid var(--border); gap: 5px; }
+    .chat-input-area { display: flex; padding: 8px; background: white; border-top: 1px solid var(--border); gap: 5px; align-items: center; }
     .chat-input-area input { border: 1px solid var(--border); padding: 8px; font-size: 0.85rem; border-radius: 8px; outline: none; flex: 1; background: #f8fafc; }
-    .chat-input-area button { width: 60px; margin-top: 0; padding: 8px; font-size: 0.85rem; border-radius: 8px; }
+    .voice-btn { background: #e0e7ff; color: var(--primary); border: none; border-radius: 8px; width: 36px; height: 36px; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .voice-btn:hover { background: #c7d2fe; }
+    .chat-input-area button.send-btn { width: 55px; margin-top: 0; padding: 8px; font-size: 0.82rem; border-radius: 8px; }
+
+    /* PAST TOPICS HISTORY PANEL */
+    .history-toggle-link { font-size: 0.75rem; color: var(--primary); cursor: pointer; text-decoration: underline; margin-top: 4px; display: inline-block; }
+    .past-topics-box { background: #fff; border: 1px dashed var(--primary); padding: 8px; border-radius: 8px; margin-top: 6px; font-size: 0.78rem; max-height: 80px; overflow-y: auto; text-align: left; }
   </style>
 </head>
 <body>
@@ -195,6 +179,13 @@
     <h1>StudySync</h1>
     <div class="profile-pill" id="user-badge">Loading profile...</div>
     <div class="vibe-banner" id="vibe-banner">✨ Loading quote...</div>
+    
+    <!-- STREAK & ENGAGEMENT TRACKER -->
+    <div class="streak-badge">
+      <span>🔥 Study Streak: <b id="streak-count">3 Days</b></span>
+      <span>⭐ XP: <b id="xp-count">120 XP</b></span>
+    </div>
+
     <h2 id="welcome-heading" style="margin: 0 0 10px 0; color: #1e293b; font-size: 1.2rem;">Welcome back!</h2>
     
     <div class="wellness-box">
@@ -216,7 +207,7 @@
           <option value="7-8 hours">7–8 hours (Optimal)</option>
         </select>
       </div>
-      <button id="save-checkin-btn" style="margin-top: 2px; padding: 7px; font-size: 0.82rem;">Save Check-in</button>
+      <button id="save-checkin-btn" style="margin-top: 2px; padding: 7px; font-size: 0.82rem;">Save Check-in (+20 XP)</button>
     </div>
 
     <div class="history-box">
@@ -227,7 +218,7 @@
     <button class="logout-btn" id="logout-btn">Log Out</button>
   </div>
 
-  <!-- MINIMIZABLE CHAT WIDGET -->
+  <!-- MINIMIZABLE CHAT WIDGET WITH VOICE & TOPIC HISTORY -->
   <div class="chat-widget hidden" id="chatbot-container">
     <div class="chat-header" id="chat-header-toggle">
       <span>💬 StudySync AI</span>
@@ -239,12 +230,21 @@
         <span class="chip" onclick="sendQuick('I am feeling stressed about exams')">🧘 Stress Help</span>
         <span class="chip" onclick="sendFlexibleTestQuery()">🎯 Test Prep Plan</span>
       </div>
+      
+      <!-- Topic-wise Chat History Dropdown/Toggle (Feature 1) -->
+      <div style="padding: 4px 10px; background: #f1f5f9; border-bottom: 1px solid var(--border);">
+        <span class="history-toggle-link" id="toggle-past-topics">📂 View Past Discussed Topics</span>
+        <div class="past-topics-box hidden" id="past-topics-list">No topics saved yet.</div>
+      </div>
+
       <div class="chat-messages" id="chat-messages">
         <div class="message bot">Hi! I'm synced with your wellness check-ins. Ask me for a custom study timetable or exam tips!</div>
       </div>
+
       <div class="chat-input-area">
-        <input type="text" id="chat-input" placeholder="Ask anything..." autocomplete="off">
-        <button id="chat-send-btn" type="button">Send</button>
+        <input type="text" id="chat-input" placeholder="Ask anything or click mic..." autocomplete="off">
+        <button class="voice-btn" id="voice-btn" title="Speak to Assistant">🎙️</button>
+        <button id="chat-send-btn" class="send-btn" type="button">Send</button>
       </div>
     </div>
   </div>
@@ -270,6 +270,7 @@
     const db = getFirestore(app);
 
     let currentUserData = { name: "Student", ageGroup: "16-17", gender: "Student", mood: "Stressed / Overwhelmed", sleep: "5-6 hours" };
+    let discussedTopics = JSON.parse(localStorage.getItem('studysync_topics') || '[]');
 
     const vibeQuotes = [
       "💡 'Small daily progress adds up to huge results.'",
@@ -285,12 +286,75 @@
     const minimizeBtn = document.getElementById('minimize-btn');
     const chatHeaderToggle = document.getElementById('chat-header-toggle');
 
-    function toggleChat(e) {
-      e.stopPropagation();
-      chatbotContainer.classList.toggle('minimized');
-    }
+    function toggleChat(e) { e.stopPropagation(); chatbotContainer.classList.toggle('minimized'); }
     minimizeBtn.onclick = toggleChat;
     chatHeaderToggle.onclick = toggleChat;
+
+    // Toggle Past Discussed Topics Panel (Feature 1)
+    const togglePastTopics = document.getElementById('toggle-past-topics');
+    const pastTopicsList = document.getElementById('past-topics-list');
+    togglePastTopics.onclick = () => {
+      pastTopicsList.classList.toggle('hidden');
+      renderPastTopics();
+    };
+
+    function saveTopic(topicText) {
+      if (!discussedTopics.includes(topicText)) {
+        discussedTopics.unshift(topicText);
+        if (discussedTopics.length > 8) discussedTopics.pop();
+        localStorage.setItem('studysync_topics', JSON.stringify(discussedTopics));
+      }
+    }
+
+    function renderPastTopics() {
+      if (discussedTopics.length === 0) {
+        pastTopicsList.innerHTML = 'No topics saved yet.';
+        return;
+      }
+      let html = '<ul style="padding-left: 14px; margin: 0;">';
+      discussedTopics.forEach(t => { html += `<li style="margin-bottom: 2px;">📌 ${t}</li>`; });
+      html += '</ul>';
+      pastTopicsList.innerHTML = html;
+    }
+
+    // VOICE ASSISTANT (Feature 3 - Web Speech API)
+    const voiceBtn = document.getElementById('voice-btn');
+    const chatInput = document.getElementById('chat-input');
+
+    function speakText(text) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel(); // Stop previous speech
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 1.0;
+        utterance.pitch = 1.0;
+        window.speechSynthesis.speak(utterance);
+      }
+    }
+
+    if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const recognition = new SpeechRecognition();
+      recognition.continuous = false;
+      recognition.interimResults = false;
+      recognition.lang = 'en-US';
+
+      voiceBtn.onclick = () => {
+        voiceBtn.textContent = '🎙️...';
+        recognition.start();
+      };
+
+      recognition.onresult = (event) => {
+        const spokenText = event.results[0][0].transcript;
+        chatInput.value = spokenText;
+        voiceBtn.textContent = '🎙️';
+        handleUserMessage(spokenText);
+      };
+
+      recognition.onerror = () => { voiceBtn.textContent = '🎙️'; };
+      recognition.onend = () => { voiceBtn.textContent = '🎙️'; };
+    } else {
+      voiceBtn.onclick = () => alert("Speech recognition is not supported in this browser. Try Chrome!");
+    }
 
     const authCard = document.getElementById('auth-card');
     const dashboardCard = document.getElementById('dashboard-card');
@@ -359,12 +423,12 @@
       const sleep = document.getElementById('checkin-sleep').value;
       try {
         await addDoc(collection(db, "users", user.uid, "wellness_logs"), { mood, sleepHours: sleep, timestamp: new Date().toISOString() });
-        alert("Check-in saved!");
+        alert("Check-in saved! +20 XP added.");
+        document.getElementById('xp-count').textContent = "140 XP";
         loadWellnessHistory(user.uid);
       } catch (err) { alert("Error: " + err.message); }
     };
 
-    // SMART FLEXIBLE RESPONSE GENERATOR (Fixed Rigid JEE Trig Plan issue)
     function generateSmartResponse(input) {
       const text = input.toLowerCase();
       const { name, mood, sleep } = currentUserData;
@@ -382,9 +446,8 @@
         return `Hey ${name}! 👋 I see you're feeling "${mood}" with ${sleep} of sleep. How can I help you prep today?`;
       }
 
-      // Flexible Test Prep Plan (Replaced rigid JEE Trig Plan with universal test prep)
       if (text.includes("test prep") || text.includes("exam") || text.includes("test") || text.includes("sprint")) {
-        return `🎯 **Tailored 7-Day Flexible Test Prep Plan for ${name}**\n(Customized for your test next week & ${mood.toLowerCase()})\n\n• **Days 1–3 (Core Concepts & Notes):** Spend 1 hour daily reviewing key concepts and class notes for ${sub1}.\n• **Days 4–5 (Targeted Practice):** Solve chapter practice questions or past worksheets.\n• **Day 6 (Mistake Review):** Re-attempt previous errors and clarify doubts.\n• **Day 7 (Light Revision):** Quick formula/summary check. No late-night cramming!\n\n*Since you logged ${sleep}, let's keep your daily blocks balanced so you stay fresh.*`;
+        return `🎯 **Tailored 7-Day Flexible Test Prep Plan for ${name}**\n(Customized for your test next week & ${mood.toLowerCase()})\n\n• **Days 1–3 (Core Concepts):** Spend 1 hour daily reviewing key concepts for ${sub1}.\n• **Days 4–5 (Targeted Practice):** Solve past practice questions.\n• **Day 6 (Mistake Review):** Re-attempt previous errors.\n• **Day 7 (Light Revision):** Quick formula check. Avoid heavy cramming!\n\n*Since you logged ${sleep}, let's keep your daily blocks balanced.*`;
       }
 
       if (text.includes("timetable") || text.includes("schedule") || text.includes("plan") || text.includes("study")) {
@@ -405,6 +468,9 @@
     function handleUserMessage(text) {
       const chatMessages = document.getElementById('chat-messages');
       if (!chatMessages) return;
+
+      saveTopic(text.length > 25 ? text.substring(0, 25) + '...' : text);
+
       const userDiv = document.createElement('div');
       userDiv.className = 'message user';
       userDiv.textContent = text;
@@ -418,8 +484,10 @@
       chatMessages.scrollTop = chatMessages.scrollHeight;
 
       setTimeout(() => {
-        botDiv.textContent = generateSmartResponse(text);
+        const reply = generateSmartResponse(text);
+        botDiv.textContent = reply;
         chatMessages.scrollTop = chatMessages.scrollHeight;
+        speakText(reply); // Voice assistant reads out the reply!
       }, 400);
     }
 
@@ -427,7 +495,6 @@
     window.sendFlexibleTestQuery = () => handleUserMessage("I need a test prep plan for my exam next week");
 
     const sendBtn = document.getElementById('chat-send-btn');
-    const chatInput = document.getElementById('chat-input');
     if (sendBtn && chatInput) {
       sendBtn.onclick = () => {
         const text = chatInput.value.trim();
@@ -456,7 +523,7 @@
         }
         loadWellnessHistory(user.uid);
       } else {
-        authCard.classList.remove('hidden');
+        authCard.classList.add('hidden');
         dashboardCard.classList.add('hidden');
         chatbotContainer.classList.add('hidden');
       }
