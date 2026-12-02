@@ -100,12 +100,12 @@
     .wellness-box { background: #f8fafc; border: 1px solid var(--border); padding: 12px 14px; border-radius: 12px; margin-top: 12px; text-align: left; }
     .history-box { background: #f1f5f9; border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; margin-top: 12px; text-align: left; max-height: 90px; overflow-y: auto; }
 
-    /* EXPANDED CHAT WIDGET STYLES */
+    /* CHAT WIDGET & FULL SCREEN STYLES */
     .chat-widget {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      width: 350px;
+      width: 360px;
       background: white;
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.15);
@@ -116,19 +116,34 @@
       z-index: 9999;
       transition: all 0.3s ease;
     }
+    
+    /* Full Screen Mode */
+    .chat-widget.fullscreen {
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      width: auto;
+      height: auto;
+      border-radius: 12px;
+    }
+    .chat-widget.fullscreen .chat-messages {
+      height: calc(100vh - 210px) !important;
+    }
+
     .chat-widget.minimized { width: 150px; height: 45px; border-radius: 25px; cursor: pointer; }
     .chat-widget.minimized .chat-body, .chat-widget.minimized .quick-chips, .chat-widget.minimized .chat-input-area { display: none; }
     .chat-widget.minimized .chat-header { justify-content: center; font-size: 0.85rem; }
 
     .chat-header { background: var(--primary); color: white; padding: 10px 14px; font-weight: 700; font-size: 0.92rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
-    .minimize-btn { background: rgba(255,255,255,0.2); border: none; color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .chat-header-actions { display: flex; gap: 6px; align-items: center; }
+    .window-btn { background: rgba(255,255,255,0.2); border: none; color: white; border-radius: 50%; width: 22px; height: 22px; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
     .quick-chips { display: flex; gap: 5px; padding: 6px 10px; background: #f8fafc; overflow-x: auto; border-bottom: 1px solid var(--border); }
     .chip { background: white; color: var(--primary); border: 1px solid #c7d2fe; border-radius: 14px; padding: 3px 8px; font-size: 0.72rem; cursor: pointer; white-space: nowrap; font-weight: 700; }
     .chip:hover { background: var(--primary); color: white; }
 
-    /* Expanded Chat Box Height for Better Reading */
-    .chat-messages { height: 290px; overflow-y: auto; padding: 12px; font-size: 0.88rem; background: #fafaf9; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+    .chat-messages { height: 320px; overflow-y: auto; padding: 12px; font-size: 0.88rem; background: #fafaf9; display: flex; flex-direction: column; gap: 10px; text-align: left; }
     .message { padding: 10px 14px; border-radius: 12px; max-width: 85%; line-height: 1.5; white-space: pre-wrap; }
     .message.bot { background: #f1f5f9; color: var(--text-main); align-self: flex-start; }
     .message.user { background: var(--primary); color: white; align-self: flex-end; }
@@ -217,13 +232,16 @@
     <button class="logout-btn" id="logout-btn">Log Out</button>
   </div>
 
-  <!-- MINIMIZABLE CHAT WIDGET -->
+  <!-- CHAT WIDGET WITH FULL-SCREEN BUTTON -->
   <div class="chat-widget hidden" id="chatbot-container">
     <div class="chat-header" id="chat-header-toggle">
       <span>💬 StudySync AI</span>
-      <button class="minimize-btn" id="minimize-btn" title="Minimize/Expand">_</button>
+      <div class="chat-header-actions">
+        <button class="window-btn" id="fullscreen-btn" title="Toggle Full Screen">⛶</button>
+        <button class="window-btn" id="minimize-btn" title="Minimize/Expand">_</button>
+      </div>
     </div>
-    <div class="chat-body">
+    <div class="chat-body" style="display: flex; flex-direction: column; height: 100%;">
       <div class="quick-chips">
         <span class="chip" onclick="sendQuick('Make my study timetable')">📅 Study Plan</span>
         <span class="chip" onclick="sendQuick('I am feeling stressed and crying 😭')">😭 Vent / Cry</span>
@@ -281,11 +299,17 @@
 
     const chatbotContainer = document.getElementById('chatbot-container');
     const minimizeBtn = document.getElementById('minimize-btn');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
     const chatHeaderToggle = document.getElementById('chat-header-toggle');
 
     function toggleChat(e) { e.stopPropagation(); chatbotContainer.classList.toggle('minimized'); }
     minimizeBtn.onclick = toggleChat;
-    chatHeaderToggle.onclick = toggleChat;
+    
+    fullscreenBtn.onclick = (e) => {
+      e.stopPropagation();
+      chatbotContainer.classList.toggle('fullscreen');
+      chatbotContainer.classList.remove('minimized');
+    };
 
     const togglePastTopics = document.getElementById('toggle-past-topics');
     const pastTopicsList = document.getElementById('past-topics-list');
@@ -424,14 +448,13 @@
       } catch (err) { alert("Error: " + err.message); }
     };
 
-    // STRICTLY PRIORITIZED EMPATHY & EMOTIONAL INTELLIGENCE ENGINE
+    // PRIORITIZED EMPATHY & EMOTIONAL INTELLIGENCE ENGINE
     function generateSmartResponse(input) {
       const text = input.toLowerCase();
       const { name, mood, sleep } = currentUserData;
 
-      // 1. ABSOLUTE TOP PRIORITY: Empathy for Crying, Stress, Overwhelm, or Sad Emojis
       if (text.includes("cry") || text.includes("😭") || text.includes("😢") || text.includes("stress") || text.includes("overwhelm") || text.includes("don't know anything") || text.includes("cant") || text.includes("panic")) {
-        return `Oh no, ${name}... 🥺 I hear how much pressure you're under right now, especially with your test coming up. Please take a slow, deep breath. 💙 It is completely okay to feel stuck or overwhelmed. Put your books aside for just 10 minutes, grab some water, and remember that your well-being matters far more than any test. I am right here with you!`;
+        return `Oh no, ${name}... 🥺 I hear how much pressure you're under right now. Please take a slow, deep breath. 💙 It is completely okay to feel stuck or overwhelmed. Put your books aside for just 10 minutes, grab some water, and remember that your well-being matters far more than any test. I am right here with you!`;
       }
 
       const isLowSleep = sleep.includes("Less than 4") || sleep.includes("5-6");
