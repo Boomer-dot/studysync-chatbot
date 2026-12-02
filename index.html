@@ -5,10 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StudySync — Personalized Academic & Wellness Companion</title>
   <style>
+    :root {
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+    }
+
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
-      color: #102a43;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -17,166 +27,257 @@
       padding: 20px;
       box-sizing: border-box;
     }
+
     .card {
-      background: white;
-      padding: 30px 35px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-      max-width: 460px;
+      background: var(--card-bg);
+      padding: 35px 40px;
+      border-radius: 20px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+      max-width: 480px;
       width: 100%;
       text-align: center;
+      position: relative;
+      z-index: 10;
+      border: 1px solid rgba(255, 255, 255, 0.8);
     }
-    h1 { color: #2b6cb0; margin: 0 0 6px 0; font-size: 1.8rem; }
-    .subtitle { color: #486581; font-size: 0.9rem; margin-bottom: 20px; }
-    .form-group { text-align: left; margin-bottom: 12px; }
-    label { display: block; font-size: 0.85rem; font-weight: 600; color: #334e68; margin-bottom: 4px; }
+
+    h1 { 
+      color: var(--primary); 
+      margin: 0 0 6px 0; 
+      font-size: 2rem; 
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    
+    .subtitle { 
+      color: var(--text-muted); 
+      font-size: 0.92rem; 
+      margin-bottom: 24px; 
+    }
+
+    .form-group { text-align: left; margin-bottom: 14px; }
+    
+    label { 
+      display: block; 
+      font-size: 0.82rem; 
+      font-weight: 700; 
+      color: #334155; 
+      margin-bottom: 5px; 
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
     input, select {
       width: 100%;
-      padding: 9px 12px;
-      border: 1px solid #bcccdc;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.92rem;
       box-sizing: border-box;
       outline: none;
+      transition: all 0.2s ease;
+      background: #f8fafc;
     }
-    input:focus, select:focus { border-color: #2b6cb0; }
+
+    input:focus, select:focus { 
+      border-color: var(--primary); 
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    }
+
     button {
       width: 100%;
-      padding: 11px;
-      background: #2b6cb0;
+      padding: 12px;
+      background: var(--primary);
       color: white;
       border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
+      border-radius: 10px;
+      font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 8px;
-      transition: background 0.2s;
+      margin-top: 10px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
     }
-    button:hover { background: #2c5282; }
-    .toggle-text { margin-top: 14px; font-size: 0.85rem; color: #486581; }
-    .toggle-link { color: #2b6cb0; font-weight: 600; cursor: pointer; text-decoration: underline; }
-    .error-msg { color: #c53030; font-size: 0.85rem; margin-top: 8px; display: none; }
-    .hidden { display: none; }
+
+    button:hover { 
+      background: var(--primary-hover); 
+      transform: translateY(-1px);
+    }
+
+    .toggle-text { margin-top: 16px; font-size: 0.88rem; color: var(--text-muted); }
+    .toggle-link { color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: none; }
+    .toggle-link:hover { text-decoration: underline; }
+
+    .error-msg { 
+      color: #ef4444; 
+      background: #fef2f2;
+      border: 1px solid #fee2e2;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 0.85rem; 
+      margin-top: 12px; 
+      display: none; 
+    }
+
+    .hidden { display: none !important; }
+
     .logout-btn {
-      background: #e2e8f0;
-      color: #334e68;
-      margin-top: 15px;
-      font-size: 0.85rem;
-      padding: 8px;
+      background: #f1f5f9;
+      color: #475569;
+      margin-top: 18px;
+      font-size: 0.88rem;
+      padding: 10px;
+      box-shadow: none;
     }
-    .logout-btn:hover { background: #cbd5e0; }
+    .logout-btn:hover { background: #e2e8f0; color: #1e293b; }
+
     .profile-pill {
       display: inline-block;
-      background: #ebf8ff;
-      color: #2b6cb0;
-      padding: 5px 12px;
+      background: #e0e7ff;
+      color: var(--primary);
+      padding: 5px 14px;
       border-radius: 20px;
       font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 8px;
+      font-weight: 700;
+      margin-bottom: 12px;
     }
+
+    .vibe-banner {
+      background: linear-gradient(135deg, #e0e7ff 100%, #f3e8ff 0%);
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: #312e81;
+      margin-bottom: 16px;
+      text-align: left;
+      font-weight: 500;
+    }
+
     .wellness-box {
       background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      padding: 12px 15px;
-      border-radius: 10px;
-      margin-top: 12px;
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-top: 14px;
       text-align: left;
     }
+
     .history-box {
-      background: #f0f4f8;
-      border: 1px solid #d9e2ec;
-      padding: 10px 15px;
-      border-radius: 10px;
-      margin-top: 12px;
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin-top: 14px;
       text-align: left;
-      max-height: 100px;
+      max-height: 110px;
       overflow-y: auto;
     }
 
-    /* CUSTOM SMART CHATBOT STYLES */
+    /* MODERN CHATBOT WIDGET */
     .chat-widget {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      width: 350px;
+      bottom: 24px;
+      right: 24px;
+      width: 360px;
       background: white;
-      border-radius: 12px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      border: 1px solid #cbd5e0;
-      z-index: 1000;
+      border: 1px solid var(--border);
+      z-index: 9999;
     }
+
     .chat-header {
-      background: #2b6cb0;
+      background: var(--primary);
       color: white;
-      padding: 11px 14px;
-      font-weight: 600;
-      font-size: 0.95rem;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.98rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+
     .quick-chips {
       display: flex;
-      gap: 5px;
-      padding: 7px 10px;
-      background: #ebf8ff;
+      gap: 6px;
+      padding: 8px 12px;
+      background: #f8fafc;
       overflow-x: auto;
-      border-bottom: 1px solid #bee3f8;
+      border-bottom: 1px solid var(--border);
     }
+
     .chip {
       background: white;
-      color: #2b6cb0;
-      border: 1px solid #90cdf4;
-      border-radius: 14px;
+      color: var(--primary);
+      border: 1px solid #c7d2fe;
+      border-radius: 16px;
       padding: 4px 10px;
       font-size: 0.75rem;
       cursor: pointer;
       white-space: nowrap;
-      font-weight: 600;
+      font-weight: 700;
+      transition: all 0.2s;
     }
-    .chip:hover { background: #2b6cb0; color: white; }
+
+    .chip:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
     .chat-messages {
-      height: 250px;
+      height: 240px;
       overflow-y: auto;
-      padding: 10px;
-      font-size: 0.85rem;
-      background: #f7fafc;
+      padding: 12px;
+      font-size: 0.88rem;
+      background: #fafaf9;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
       text-align: left;
     }
+
     .message {
-      padding: 8px 12px;
-      border-radius: 10px;
-      max-width: 84%;
-      line-height: 1.45;
+      padding: 10px 14px;
+      border-radius: 12px;
+      max-width: 82%;
+      line-height: 1.5;
       white-space: pre-wrap;
     }
-    .message.bot { background: #e2e8f0; color: #102a43; align-self: flex-start; }
-    .message.user { background: #2b6cb0; color: white; align-self: flex-end; }
+
+    .message.bot { background: #f1f5f9; color: var(--text-main); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .message.user { background: var(--primary); color: white; align-self: flex-end; border-bottom-right-radius: 4px; }
+
     .chat-input-area {
       display: flex;
-      padding: 8px;
+      padding: 10px;
       background: white;
-      border-top: 1px solid #e2e8f0;
+      border-top: 1px solid var(--border);
+      gap: 6px;
     }
+
     .chat-input-area input {
-      border: none;
-      padding: 8px;
-      font-size: 0.85rem;
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      font-size: 0.88rem;
+      border-radius: 8px;
       outline: none;
+      flex: 1;
+      background: #f8fafc;
     }
+
+    .chat-input-area input:focus {
+      background: white;
+      border-color: var(--primary);
+    }
+
     .chat-input-area button {
       width: 70px;
       margin-top: 0;
-      padding: 8px;
-      font-size: 0.85rem;
+      padding: 9px;
+      font-size: 0.88rem;
+      border-radius: 8px;
     }
   </style>
 </head>
@@ -210,8 +311,8 @@
         <input type="email" id="reg-email" placeholder="student@example.com" required>
       </div>
       <div class="form-group">
-        <label>Create Password (min. 6 characters)</label>
-        <input type="password" id="reg-password" placeholder="Choose a password" required>
+        <label>Create Password</label>
+        <input type="password" id="reg-password" placeholder="Min. 6 characters" required>
       </div>
       <div class="form-group">
         <label>Age Group</label>
@@ -241,12 +342,16 @@
   <div class="card hidden" id="dashboard-card">
     <h1>StudySync</h1>
     <div class="profile-pill" id="user-badge">Loading profile...</div>
-    <h2 id="welcome-heading" style="margin: 3px 0 8px 0; color: #102a43; font-size: 1.3rem;">Welcome back!</h2>
+    
+    <!-- DYNAMIC VIBE BANNER -->
+    <div class="vibe-banner" id="vibe-banner">✨ Loading today's dynamic focus quote...</div>
+
+    <h2 id="welcome-heading" style="margin: 0 0 12px 0; color: #1e293b; font-size: 1.3rem; font-weight: 700;">Welcome back!</h2>
     
     <div class="wellness-box">
-      <label style="margin-bottom: 6px; color: #2b6cb0;">📊 Log Today's Check-in</label>
+      <label style="margin-bottom: 8px; color: var(--primary);">📊 Log Today's Check-in</label>
       <div class="form-group" style="margin-bottom: 8px;">
-        <label style="font-size: 0.78rem;">Current Mood:</label>
+        <label style="font-size: 0.75rem; color: var(--text-muted);">Current Mood:</label>
         <select id="checkin-mood">
           <option value="Calm & Focused">Calm & Focused</option>
           <option value="Stressed / Overwhelmed" selected>Stressed / Overwhelmed</option>
@@ -255,7 +360,7 @@
         </select>
       </div>
       <div class="form-group" style="margin-bottom: 8px;">
-        <label style="font-size: 0.78rem;">Sleep last night:</label>
+        <label style="font-size: 0.75rem; color: var(--text-muted);">Sleep last night:</label>
         <select id="checkin-sleep">
           <option value="Less than 4 hours">Less than 4 hours ⚠️</option>
           <option value="5-6 hours" selected>5–6 hours</option>
@@ -263,38 +368,38 @@
           <option value="8+ hours">8+ hours</option>
         </select>
       </div>
-      <button id="save-checkin-btn" style="margin-top: 2px; padding: 7px; font-size: 0.85rem;">Save Check-in</button>
+      <button id="save-checkin-btn" style="margin-top: 4px; padding: 8px; font-size: 0.85rem;">Save Check-in</button>
     </div>
 
     <div class="history-box">
-      <label style="margin-bottom: 4px; color: #2b6cb0; font-size: 0.8rem;">📜 Recent Wellness History</label>
-      <div id="wellness-history-list" style="font-size: 0.8rem; color: #486581;">Loading history...</div>
+      <label style="margin-bottom: 4px; color: var(--primary); font-size: 0.78rem;">📜 Recent Wellness History</label>
+      <div id="wellness-history-list" style="font-size: 0.8rem; color: var(--text-muted);">Loading history...</div>
     </div>
 
     <button class="logout-btn" id="logout-btn">Log Out</button>
   </div>
 
-  <!-- SMART ADAPTIVE CHAT WIDGET -->
+  <!-- CHAT WIDGET -->
   <div class="chat-widget hidden" id="chatbot-container">
     <div class="chat-header">
-      <span>StudySync Smart Companion</span>
-      <span style="font-size: 0.72rem; background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px;">Wellness Synced ✓</span>
+      <span>StudySync Companion</span>
+      <span style="font-size: 0.7rem; background: rgba(255,255,255,0.25); padding: 2px 8px; border-radius: 6px; font-weight: 600;">Active ✓</span>
     </div>
     <div class="quick-chips">
       <span class="chip" onclick="sendQuick('Make my study timetable')">📅 Study Plan</span>
       <span class="chip" onclick="sendQuick('I am feeling stressed about exams')">🧘 Stress Help</span>
-      <span class="chip" onclick="sendQuick('Give me focus tips')">⚡ Focus Tips</span>
+      <span class="chip" onclick="sendHighLevelTestQuery()">📐 JEE Trig Plan</span>
     </div>
     <div class="chat-messages" id="chat-messages">
-      <div class="message bot">Hi! I'm synced with your wellness check-ins. Ask me for a custom study timetable, exam tips, or help managing stress!</div>
+      <div class="message bot">Hi! I'm synced with your wellness check-ins. Ask me for a custom study timetable or exam tips!</div>
     </div>
     <div class="chat-input-area">
-      <input type="text" id="chat-input" placeholder="Ask anything (e.g., Plan Maths & Physics)..." style="flex:1;">
-      <button id="chat-send-btn">Send</button>
+      <input type="text" id="chat-input" placeholder="Ask anything..." autocomplete="off">
+      <button id="chat-send-btn" type="button">Send</button>
     </div>
   </div>
 
-  <!-- FIREBASE & SMART ADAPTIVE LOGIC -->
+  <!-- FIREBASE & LOGIC -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -315,6 +420,15 @@
     const db = getFirestore(app);
 
     let currentUserData = { name: "Student", ageGroup: "16-17", gender: "Student", mood: "Stressed / Overwhelmed", sleep: "5-6 hours" };
+
+    const vibeQuotes = [
+      "💡 'Small daily progress adds up to huge results.' — Stay consistent today!",
+      "🌱 'Protect your sleep and your focus will follow naturally.'",
+      "⚡ 'You don't have to be extreme, just consistent.' — Let's tackle one task at a time.",
+      "🎯 'Deep work beats frantic cramming every single time.'",
+      "🌊 'Take a breath. Your coaching tests and exams are a marathon, not a sprint.'"
+    ];
+    document.getElementById('vibe-banner').textContent = vibeQuotes[Math.floor(Math.random() * vibeQuotes.length)];
 
     const authCard = document.getElementById('auth-card');
     const dashboardCard = document.getElementById('dashboard-card');
@@ -410,26 +524,23 @@
         await addDoc(collection(db, "users", user.uid, "wellness_logs"), {
           mood, sleepHours: sleep, timestamp: new Date().toISOString()
         });
-        alert("Check-in saved! Chatbot is now updated with your latest mood & sleep.");
+        alert("Check-in saved! Chatbot is now updated.");
         loadWellnessHistory(user.uid);
       } catch (err) {
         alert("Error saving check-in: " + err.message);
       }
     };
 
-    // SMART ADAPTIVE WELLNESS-AWARE RESPONSE GENERATOR
     function generateSmartResponse(input) {
       const text = input.toLowerCase();
       const { name, mood, sleep, ageGroup } = currentUserData;
       const isLowSleep = sleep.includes("Less than 4") || sleep.includes("5-6");
       const isStressed = mood.includes("Stressed") || mood.includes("Exhausted");
 
-      // Detect study style (Coaching vs Tuition vs Self-Study)
       let studyMode = "Self-Study & Practice";
       if (text.includes("coaching")) studyMode = "Coaching Institute Student";
       if (text.includes("tuition") || text.includes("classes")) studyMode = "Tuition Student";
 
-      // Detect subjects or topics
       const subjects = [];
       if (text.includes("math") || text.includes("trigonometr") || text.includes("jee")) subjects.push("Trigonometry");
       if (text.includes("physic")) subjects.push("Physics");
@@ -437,81 +548,32 @@
 
       const sub1 = subjects[0] || "Your Target Chapter";
 
-      // 1. Greeting
       if (text.match(/^(hi|hello|hey|namaste|yo)\b/)) {
-        return `Hey ${name}! 👋 I see you're currently feeling "${mood}" with ${sleep} of sleep. How are you planning your study sessions today?`;
+        return `Hey ${name}! 👋 I see you're feeling "${mood}" with ${sleep} of sleep. What are we studying today?`;
       }
 
-      // 2. Tailoring Request (Smart & Flexible based on Self-Study / Tuition / Coaching)
-      if (text.includes("tailor") || text.includes("custom") || text.includes("detail") || text.includes("more") || text.includes("specific")) {
-        return `🎯 **Tailored 7-Day Milestone Plan for ${name}**\n(Customized for your test next week & ${mood.toLowerCase()})\n\nSince you are managing your prep (${studyMode}), here is a flexible daily breakdown:\n\n• **Days 1–3 (Core Concepts & Formula Mastery):** Dedicate 1.5 hours daily to study theory and standard problem types for ${sub1}.\n• **Days 4–5 (Targeted Practice):** Solve previous years' questions or chapter practice exercises.\n• **Day 6 (Weak Area Review):** Re-attempt mistakes and clear doubts.\n• **Day 7 (Light Revision):** Quick formula check. Avoid heavy cramming!\n\n*Since you logged ${sleep}, let's keep it balanced so you stay fresh for the test.*`;
+      if (text.includes("tailor") || text.includes("custom") || text.includes("detail") || text.includes("more") || text.includes("specific") || text.includes("trigonometry") || text.includes("jee")) {
+        return `🎯 **Tailored 7-Day Milestone Plan for ${name}**\n(Customized for test next week & ${mood.toLowerCase()})\n\nSince you are managing prep via (${studyMode}), here is a flexible daily breakdown:\n\n• **Days 1–3 (Core Concepts & Formulas):** Dedicate 1.5 hours daily for ${sub1}.\n• **Days 4–5 (Targeted Practice):** Solve previous years' questions.\n• **Day 6 (Weak Area Review):** Re-attempt mistakes.\n• **Day 7 (Light Revision):** Quick formula check. Avoid heavy cramming!\n\n*Since you logged ${sleep}, let's keep it balanced so you stay fresh.*`;
       }
 
-      // 3. Study Timetable / Schedule / Plan
-      if (text.includes("timetable") || text.includes("schedule") || text.includes("plan") || text.includes("study") || text.includes("jee") || text.includes("trigonometr") || subjects.length > 0) {
+      if (text.includes("timetable") || text.includes("schedule") || text.includes("plan") || text.includes("study")) {
         if (isLowSleep || isStressed) {
-          return `📚 **Flexible Study Block (${sub1})**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Block 1 (40 mins):** Concept review & solving 10 practice problems.\n• **Break (15 mins):** Hydrate and rest your eyes.\n• **Block 2 (30 mins):** Quick error-checking and formula revision.\n• **Note:** Don't push too hard tonight. Good rest is essential for retention!`;
+          return `📚 **Flexible Study Block (${sub1})**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Block 1 (40 mins):** Concept review & 10 practice problems.\n• **Break (15 mins):** Hydrate and rest your eyes.\n• **Block 2 (30 mins):** Quick error-checking and formula revision.\n• **Note:** Don't push too hard tonight. Good rest is essential!`;
         } else {
-          return `🚀 **High-Focus Study Block (${sub1})**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Deep Work 1 (50 mins):** Uninterrupted problem-solving.\n• **Break (10 mins):** Quick stretch.\n• **Deep Work 2 (50 mins):** Advanced practice questions.\n• **Review (15 mins):** Summarize key takeaways.`;
+          return `🚀 **High-Focus Study Block (${sub1})**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Deep Work 1 (50 mins):** Uninterrupted problem-solving.\n• **Break (10 mins):** Quick stretch.\n• **Deep Work 2 (50 mins):** Advanced practice.\n• **Review (15 mins):** Summarize key takeaways.`;
         }
       }
 
-      // 4. Stress / Anxiety
       if (text.includes("stress") || text.includes("anxious") || text.includes("overwhelm") || text.includes("tired")) {
-        return `Take a deep breath, ${name}. 💙 Whether you're doing self-study or classes, feeling ${mood.toLowerCase()} is normal. Break your goal into a tiny 25-minute task right now—you'll feel much better once you start!`;
+        return `Take a deep breath, ${name}. 💙 Feeling ${mood.toLowerCase()} is normal. Break your goal into a tiny 25-minute task right now—you'll feel much better once you start!`;
       }
 
-      // 5. Smart Adaptive Fallback
-      return `I hear you, ${name}! Let's make sure this fits your exact setup. Are you preparing via self-study, tuition, or coaching, and how many hours can you dedicate today?`;
-    }
-
-      // Detect subjects mentioned by the student
-      const subjects = [];
-      if (text.includes("math")) subjects.push("Mathematics");
-      if (text.includes("physic")) subjects.push("Physics");
-      if (text.includes("chem")) subjects.push("Chemistry");
-      if (text.includes("bio")) subjects.push("Biology");
-      if (text.includes("english")) subjects.push("English");
-      if (text.includes("histor") || text.includes("sst")) subjects.push("History / SST");
-      if (text.includes("code") || text.includes("coding") || text.includes("cs") || text.includes("computer")) subjects.push("Computer Science");
-      const sub1 = subjects[0] || "Core Subject 1 (Hardest Topic)";
-      const sub2 = subjects[1] || "Core Subject 2 (Revision & Practice)";
-
-      // 1. Greeting
-      if (text.match(/^(hi|hello|hey|namaste|yo)\b/)) {
-        return `Hey ${name}! 👋 I see you're currently feeling "${mood}" with ${sleep} of sleep. How would you like to structure your study session today?`;
-      }
-
-      // 2. Study Timetable / Schedule / Plan
-      if (text.includes("timetable") || text.includes("schedule") || text.includes("plan") || text.includes("study") || subjects.length > 0) {
-        if (isLowSleep || isStressed) {
-          return `📅 **Gentle Recovery Study Plan for ${name}**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Block 1 (35 mins):** ${sub1} — Keep it light: read summaries or solve 5 easy questions.\n• **Break (15 mins):** Step away from screens, drink water, stretch.\n• **Block 2 (30 mins):** ${sub2} — Quick flashcards or active recall.\n• **Power Down:** Since you had ${sleep}, avoid late-night cramming and aim for 7.5+ hours of sleep tonight!`;
-        } else {
-          return `🚀 **High-Focus Study Plan for ${name}**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Deep Work 1 (50 mins):** ${sub1} — Tackle tough numericals or new chapters while energy is peak.\n• **Break (10 mins):** Walk around, no phone scrolling.\n• **Deep Work 2 (50 mins):** ${sub2} — Timed practice test / past paper questions.\n• **Review (20 mins):** Summarize key formulas & mistakes before wrapping up.`;
-        }
-      }
-
-      // 3. Stress / Anxiety / Overwhelmed / Tired
-      if (text.includes("stress") || text.includes("anxious") || text.includes("overwhelm") || text.includes("tired") || text.includes("sad") || text.includes("demotivated") || text.includes("burnout")) {
-        return `Take a deep breath, ${name}. 💙 Feeling ${mood.toLowerCase()} is completely normal for ${ageGroup} students.\n\nTry the **5-Minute Rule**: Tell yourself you will only study one small sub-topic for 5 minutes. Once you start, the mental resistance drops. Also, prioritize rest tonight since you logged ${sleep}.`;
-      }
-
-      // 4. Focus / Procrastination / Distraction
-      if (text.includes("focus") || text.includes("concentrat") || text.includes("distract") || text.includes("procrastinat") || text.includes("phone")) {
-        return `⚡ **Quick Focus Reset for ${name}:**\n1. Put your phone in another room or on Do Not Disturb for just 25 minutes (Pomodoro).\n2. Keep a blank sheet nearby—whenever a random thought pops up, write it down instead of checking it.\n3. Start with ${sub1} for 25 mins, then reward yourself with a 5-min break!`;
-      }
-
-      // 5. Sleep / Health
-      if (text.includes("sleep") || text.includes("rest") || text.includes("tired")) {
-        return `You logged **${sleep}** last night. Memory consolidation happens during deep sleep—studying without rest reduces retention by almost 40%. If you're exhausted right now, take a 20-minute power nap (not longer!) before your next study block.`;
-      }
-
-      // 6. Smart Contextual Fallback (Never a generic "I didn't understand")
-      return `Got it, ${name}! Keeping your current status in mind (**${mood}**, **${sleep}**), here is what I suggest:\n\nBreak "${input}" into one small 30-minute task right now. If you'd like a full time-blocked schedule, just tell me which subjects you want to cover today!`;
+      return `I hear you, ${name}! Keeping your current status in mind (**${mood}**, **${sleep}**), let's break down your syllabus into bite-sized daily goals. Would you like a 7-day milestone plan, or a daily problem-solving block?`;
     }
 
     function handleUserMessage(text) {
       const chatMessages = document.getElementById('chat-messages');
+      if (!chatMessages) return;
 
       const userDiv = document.createElement('div');
       userDiv.className = 'message user';
@@ -528,22 +590,30 @@
       setTimeout(() => {
         botDiv.textContent = generateSmartResponse(text);
         chatMessages.scrollTop = chatMessages.scrollHeight;
-      }, 450);
+      }, 400);
     }
 
     window.sendQuick = (text) => handleUserMessage(text);
+    window.sendHighLevelTestQuery = () => handleUserMessage("I need to cover trigonometry at jee mains level for test in a week");
 
-    document.getElementById('chat-send-btn').onclick = () => {
-      const input = document.getElementById('chat-input');
-      const text = input.value.trim();
-      if (!text) return;
-      input.value = '';
-      handleUserMessage(text);
-    };
+    const sendBtn = document.getElementById('chat-send-btn');
+    const chatInput = document.getElementById('chat-input');
 
-    document.getElementById('chat-input').onkeypress = (e) => {
-      if (e.key === 'Enter') document.getElementById('chat-send-btn').click();
-    };
+    if (sendBtn && chatInput) {
+      sendBtn.onclick = () => {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        chatInput.value = '';
+        handleUserMessage(text);
+      };
+
+      chatInput.onkeypress = (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          sendBtn.click();
+        }
+      };
+    }
 
     document.getElementById('logout-btn').onclick = () => signOut(auth);
 
@@ -564,7 +634,7 @@
         }
         loadWellnessHistory(user.uid);
       } else {
-        authCard.classList.remove('hidden');
+        authCard.classList.add('hidden');
         dashboardCard.classList.add('hidden');
         chatbotContainer.classList.add('hidden');
       }
