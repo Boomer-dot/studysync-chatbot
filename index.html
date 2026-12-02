@@ -100,12 +100,12 @@
     .wellness-box { background: #f8fafc; border: 1px solid var(--border); padding: 12px 14px; border-radius: 12px; margin-top: 12px; text-align: left; }
     .history-box { background: #f1f5f9; border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; margin-top: 12px; text-align: left; max-height: 90px; overflow-y: auto; }
 
-    /* CHAT WIDGET STYLES */
+    /* EXPANDED CHAT WIDGET STYLES */
     .chat-widget {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      width: 340px;
+      width: 350px;
       background: white;
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.15);
@@ -127,21 +127,21 @@
     .chip { background: white; color: var(--primary); border: 1px solid #c7d2fe; border-radius: 14px; padding: 3px 8px; font-size: 0.72rem; cursor: pointer; white-space: nowrap; font-weight: 700; }
     .chip:hover { background: var(--primary); color: white; }
 
-    .chat-messages { height: 190px; overflow-y: auto; padding: 10px; font-size: 0.85rem; background: #fafaf9; display: flex; flex-direction: column; gap: 8px; text-align: left; }
-    .message { padding: 9px 12px; border-radius: 10px; max-width: 85%; line-height: 1.45; white-space: pre-wrap; }
+    /* Expanded Chat Box Height for Better Reading */
+    .chat-messages { height: 290px; overflow-y: auto; padding: 12px; font-size: 0.88rem; background: #fafaf9; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+    .message { padding: 10px 14px; border-radius: 12px; max-width: 85%; line-height: 1.5; white-space: pre-wrap; }
     .message.bot { background: #f1f5f9; color: var(--text-main); align-self: flex-start; }
     .message.user { background: var(--primary); color: white; align-self: flex-end; }
 
-    .chat-input-area { display: flex; padding: 8px; background: white; border-top: 1px solid var(--border); gap: 5px; align-items: center; }
-    .chat-input-area input { border: 1px solid var(--border); padding: 8px; font-size: 0.85rem; border-radius: 8px; outline: none; flex: 1; background: #f8fafc; }
+    .chat-input-area { display: flex; padding: 10px; background: white; border-top: 1px solid var(--border); gap: 6px; align-items: center; }
+    .chat-input-area input { border: 1px solid var(--border); padding: 9px; font-size: 0.88rem; border-radius: 8px; outline: none; flex: 1; background: #f8fafc; }
     
-    /* Guaranteed Visible Voice Button */
-    .voice-btn { background: #e0e7ff; color: var(--primary); border: 1px solid #c7d2fe; border-radius: 8px; width: 36px; height: 36px; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .voice-btn { background: #e0e7ff; color: var(--primary); border: 1px solid #c7d2fe; border-radius: 8px; width: 38px; height: 38px; font-size: 1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .voice-btn:hover { background: #c7d2fe; }
-    .chat-input-area button.send-btn { width: 55px; margin-top: 0; padding: 8px; font-size: 0.82rem; border-radius: 8px; flex-shrink: 0; }
+    .chat-input-area button.send-btn { width: 60px; margin-top: 0; padding: 9px; font-size: 0.85rem; border-radius: 8px; flex-shrink: 0; }
 
     .history-toggle-link { font-size: 0.75rem; color: var(--primary); cursor: pointer; text-decoration: underline; margin-top: 4px; display: inline-block; }
-    .past-topics-box { background: #fff; border: 1px dashed var(--primary); padding: 8px; border-radius: 8px; margin-top: 6px; font-size: 0.78rem; max-height: 70px; overflow-y: auto; text-align: left; }
+    .past-topics-box { background: #fff; border: 1px dashed var(--primary); padding: 8px; border-radius: 8px; margin-top: 6px; font-size: 0.78rem; max-height: 80px; overflow-y: auto; text-align: left; }
   </style>
 </head>
 <body>
@@ -182,7 +182,7 @@
     
     <div class="streak-badge">
       <span>🔥 Study Streak: <b id="streak-count">3 Days</b></span>
-      <span>⭐ XP: <b id="xp-count">120 XP</b></span>
+      <span>⭐ XP: <b id="xp-count">140 XP</b></span>
     </div>
 
     <h2 id="welcome-heading" style="margin: 0 0 10px 0; color: #1e293b; font-size: 1.2rem;">Welcome back!</h2>
@@ -313,7 +313,7 @@
       pastTopicsList.innerHTML = html;
     }
 
-    // VOICE ASSISTANT (Guaranteed fallback notification if mobile blocks mic)
+    // VOICE ASSISTANT
     const voiceBtn = document.getElementById('voice-btn');
     const chatInput = document.getElementById('chat-input');
 
@@ -424,47 +424,37 @@
       } catch (err) { alert("Error: " + err.message); }
     };
 
-    // EMOTIONALLY INTELLIGENT & EMPATHETIC RESPONSE GENERATOR
+    // STRICTLY PRIORITIZED EMPATHY & EMOTIONAL INTELLIGENCE ENGINE
     function generateSmartResponse(input) {
       const text = input.toLowerCase();
       const { name, mood, sleep } = currentUserData;
 
-      // 1. Emotional / Crying / Venting Detection (High Priority Empathy)
-      if (text.includes("cry") || text.includes("😭") || text.includes("sad") || text.includes("depressed") || text.includes("exhausted") || text.includes("burnout") || text.includes("can't do this")) {
-        return `Oh no, ${name}... 🥺 I'm so, so sorry you're feeling this overwhelmed right now. Please take a slow, deep breath. 💙 You don't have to figure everything out today. Drop all your books for the next 30 minutes, drink a glass of water, and let's just rest. I am right here with you!`;
+      // 1. ABSOLUTE TOP PRIORITY: Empathy for Crying, Stress, Overwhelm, or Sad Emojis
+      if (text.includes("cry") || text.includes("😭") || text.includes("😢") || text.includes("stress") || text.includes("overwhelm") || text.includes("don't know anything") || text.includes("cant") || text.includes("panic")) {
+        return `Oh no, ${name}... 🥺 I hear how much pressure you're under right now, especially with your test coming up. Please take a slow, deep breath. 💙 It is completely okay to feel stuck or overwhelmed. Put your books aside for just 10 minutes, grab some water, and remember that your well-being matters far more than any test. I am right here with you!`;
       }
 
       const isLowSleep = sleep.includes("Less than 4") || sleep.includes("5-6");
-      const isStressed = mood.includes("Stressed") || mood.includes("Exhausted");
-
       const subjects = [];
       if (text.includes("math") || text.includes("trigonometr")) subjects.push("Mathematics");
       if (text.includes("physic")) subjects.push("Physics");
       if (text.includes("chem")) subjects.push("Chemistry");
       if (text.includes("bio")) subjects.push("Biology");
-      const sub1 = subjects[0] || "Your Target Chapter";
+      const sub1 = subjects[0] || "Your Target Subject";
 
       if (text.match(/^(hi|hello|hey|namaste)\b/)) {
         return `Hey ${name}! 👋 I see you're feeling "${mood}" today. How are you holding up? Tell me what's on your mind.`;
       }
 
       if (text.includes("test prep") || text.includes("exam") || text.includes("test") || text.includes("sprint")) {
-        return `🎯 **Tailored 7-Day Flexible Test Prep Plan for ${name}**\n(Customized for your test next week & ${mood.toLowerCase()})\n\n• **Days 1–3 (Core Concepts):** Spend 1 hour daily reviewing key concepts for ${sub1}.\n• **Days 4–5 (Targeted Practice):** Solve past practice questions.\n• **Day 6 (Mistake Review):** Re-attempt previous errors.\n• **Day 7 (Light Revision):** Quick formula check. Avoid heavy cramming!\n\n*Since you logged ${sleep}, let's keep your daily blocks balanced.*`;
+        return `🎯 **Tailored 7-Day Flexible Test Prep Plan for ${name}**\n\n• **Days 1–3:** Spend 1 hour daily reviewing core concepts for ${sub1}.\n• **Days 4–5:** Solve practice questions.\n• **Day 6–7:** Quick revision and rest.\n\n*Take it easy—consistency beats stress every time!*`;
       }
 
       if (text.includes("timetable") || text.includes("schedule") || text.includes("plan") || text.includes("study")) {
-        if (isLowSleep || isStressed) {
-          return `📚 **Gentle Study Block (${sub1})**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Block 1 (30 mins):** Read summary & solve 5 easy practice problems.\n• **Break (15 mins):** Rest your eyes and hydrate.\n• **Note:** Rest is vital tonight, don't overexert yourself!`;
-        } else {
-          return `🚀 **High-Focus Study Block (${sub1})**\n(Adjusted for: ${mood} • ${sleep})\n\n• **Deep Work 1 (50 mins):** Uninterrupted practice.\n• **Break (10 mins):** Stretch.\n• **Deep Work 2 (50 mins):** Problem solving.`;
-        }
+        return `📚 **Gentle Study Block (${sub1})**\n\n• **Block 1 (30 mins):** Read summary & solve 3 easy problems.\n• **Break (15 mins):** Step away and relax.\n• **Note:** Rest is vital tonight!`;
       }
 
-      if (text.includes("stress") || text.includes("anxious") || text.includes("overwhelm")) {
-        return `I hear you, ${name}. 💙 It's totally valid to feel stressed when there's so much to cover. Let's take it one tiny step at a time. What is one small thing we can tackle right now?`;
-      }
-
-      return `I'm listening, ${name}! Keeping your wellness (**${mood}**, **${sleep}**) in mind, let's make sure you're taking care of yourself while studying. Would you like a gentle study block or a comforting chat right now?`;
+      return `I'm listening, ${name}! Keeping your wellness (**${mood}**, **${sleep}**) in mind, let's take things one step at a time. Would you like a comforting chat or a gentle study plan?`;
     }
 
     function handleUserMessage(text) {
