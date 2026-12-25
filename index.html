@@ -61,7 +61,7 @@
       padding: 24px 26px;
       border-radius: 22px;
       box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.08);
-      max-width: 460px;
+      max-width: 480px;
       width: 100%;
       text-align: center;
       border: 1px solid rgba(255, 255, 255, 0.9);
@@ -90,8 +90,70 @@
     }
     .refresh-vibe-btn:hover { filter: brightness(0.95); }
 
-    h1 { color: var(--primary); margin: 0; font-size: 1.75rem; font-weight: 800; }
-    .subtitle { color: var(--text-muted); font-size: 0.88rem; margin: 6px 0 18px 0; }
+    h1 { color: var(--primary); margin: 0; font-size: 1.8rem; font-weight: 800; }
+    .subtitle { color: var(--text-muted); font-size: 0.9rem; margin: 6px 0 18px 0; line-height: 1.45; }
+
+    /* INTRO LANDING STYLES */
+    .intro-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .feature-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+      margin: 16px 0 20px 0;
+    }
+    .feature-item {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      border-radius: 14px;
+      font-size: 0.85rem;
+      line-height: 1.4;
+    }
+    .feature-item strong {
+      display: block;
+      color: var(--text-main);
+      margin-bottom: 2px;
+      font-size: 0.9rem;
+    }
+    .intro-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .trial-banner {
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      color: #312e81;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .trial-cta-box {
+      background: #f8fafc;
+      border: 1px solid #c7d2fe;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 6px;
+      text-align: center;
+      font-size: 0.84rem;
+    }
+    .trial-cta-box button {
+      margin-top: 8px;
+      padding: 8px 12px;
+      font-size: 0.84rem;
+    }
 
     .form-group { text-align: left; margin-bottom: 12px; }
     label { display: block; font-size: 0.76rem; font-weight: 700; color: #334155; margin-bottom: 4px; text-transform: uppercase; }
@@ -124,8 +186,15 @@
     button:hover { background: var(--primary-hover); }
     button:active { transform: scale(0.98); }
 
+    .secondary-btn {
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .secondary-btn:hover { background: #cbd5e1; }
+
     .toggle-text { margin-top: 14px; font-size: 0.85rem; color: var(--text-muted); }
     .toggle-link { color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: none; }
+    .toggle-link:hover { text-decoration: underline; }
     .error-msg { color: #ef4444; background: #fef2f2; padding: 8px; border-radius: 8px; font-size: 0.82rem; margin-top: 10px; display: none; }
     .hidden { display: none !important; }
 
@@ -145,7 +214,6 @@
       color: #334155;
     }
 
-    /* DYNAMIC SHUFFLE CONTAINER */
     .modules-container {
       display: flex;
       flex-direction: column;
@@ -160,11 +228,8 @@
       text-align: left;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .module-card:hover {
-      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05);
-    }
+    .module-card:hover { box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05); }
 
-    /* INTERACTIVE TIMER & MICRO-CHALLENGE */
     .timer-display {
       font-size: 1.7rem;
       font-weight: 800;
@@ -173,28 +238,10 @@
       margin: 6px 0;
       letter-spacing: 1px;
     }
-    .timer-actions {
-      display: flex;
-      gap: 8px;
-    }
-    .timer-actions button {
-      margin-top: 0;
-      padding: 7px;
-      font-size: 0.82rem;
-    }
-    .secondary-btn {
-      background: #e2e8f0;
-      color: #334155;
-    }
-    .secondary-btn:hover { background: #cbd5e1; }
+    .timer-actions { display: flex; gap: 8px; }
+    .timer-actions button { margin-top: 0; padding: 7px; font-size: 0.82rem; }
 
-    .challenge-text {
-      font-size: 0.84rem;
-      color: #334155;
-      margin: 6px 0 8px 0;
-      line-height: 1.4;
-    }
-
+    .challenge-text { font-size: 0.84rem; color: #334155; margin: 6px 0 8px 0; line-height: 1.4; }
     .history-box { max-height: 95px; overflow-y: auto; }
 
     /* CHAT WIDGET STYLING */
@@ -215,7 +262,7 @@
     }
     
     .chat-widget.minimized {
-      width: 160px;
+      width: 170px;
       height: 45px;
       border-radius: 25px;
       cursor: pointer;
@@ -291,8 +338,39 @@
 </head>
 <body>
 
-  <!-- AUTH CARD -->
-  <div class="card" id="auth-card">
+  <!-- 1. INTRODUCTION LANDING CARD (Shown first before login/signup) -->
+  <div class="card" id="intro-card">
+    <div class="intro-badge">Student Study & Wellness Companion</div>
+    <h1>StudySync</h1>
+    <p class="subtitle">A calmer, smarter space to plan your studies, check in with your mood and sleep, and stay consistent without burning out.</p>
+
+    <div class="feature-list">
+      <div class="feature-item">
+        <strong>1. Mood & Sleep-Aware Study Plans</strong>
+        Adjusts study blocks and exam prep around how rested or overwhelmed you actually feel.
+      </div>
+      <div class="feature-item">
+        <strong>2. Interactive Focus & Reset Tools</strong>
+        Built-in Pomodoro timer, 1-minute resets, XP/streaks, and a fresh dynamic vibe every visit.
+      </div>
+      <div class="feature-item">
+        <strong>3. Voice & Topic Memory</strong>
+        Speak or type naturally, revisit discussed topics easily, and start right away with zero API keys.
+      </div>
+    </div>
+
+    <div class="intro-actions">
+      <button id="start-free-trial-btn">✨ Take a Free Chatbot Tour (3 Chats)</button>
+      <button id="go-to-auth-btn" class="secondary-btn">Log In or Create Account</button>
+    </div>
+  </div>
+
+  <!-- 2. AUTHENTICATION CARD -->
+  <div class="card hidden" id="auth-card">
+    <div class="top-bar">
+      <span class="toggle-link" id="back-to-intro" style="font-size: 0.82rem;">← About StudySync</span>
+      <span class="toggle-link" id="try-trial-from-auth" style="font-size: 0.82rem;">Free Tour →</span>
+    </div>
     <h1>StudySync</h1>
     <p class="subtitle">Study smarter. Stay balanced. Keep moving.</p>
 
@@ -319,7 +397,7 @@
     <p class="error-msg" id="auth-error"></p>
   </div>
 
-  <!-- DASHBOARD CARD -->
+  <!-- 3. LOGGED-IN DASHBOARD CARD -->
   <div class="card hidden" id="dashboard-card">
     <div class="top-bar">
       <h1>StudySync</h1>
@@ -336,10 +414,8 @@
 
     <h2 id="welcome-heading" style="margin: 0 0 12px 0; color: #1e293b; font-size: 1.15rem;">Welcome back!</h2>
     
-    <!-- SHUFFLEABLE MODULES (Changes order on visit / Refresh Vibe click) -->
     <div class="modules-container" id="modules-container">
 
-      <!-- Module 1: Daily Check-in -->
       <div class="module-card" id="mod-checkin">
         <label style="margin-bottom: 6px; color: var(--primary);">📊 Log Today's Check-in</label>
         <div class="form-group" style="margin-bottom: 6px;">
@@ -362,7 +438,6 @@
         <button id="save-checkin-btn" style="margin-top: 2px; padding: 7px; font-size: 0.82rem;">Save Check-in (+20 XP)</button>
       </div>
 
-      <!-- Module 2: Interactive Focus Timer -->
       <div class="module-card" id="mod-timer">
         <label style="color: var(--primary);">⏱️ Quick Focus Timer (Pomodoro)</label>
         <div class="timer-display" id="timer-display">25:00</div>
@@ -372,14 +447,12 @@
         </div>
       </div>
 
-      <!-- Module 3: 1-Min Wellness Reset Micro-Challenge -->
       <div class="module-card" id="mod-challenge">
         <label style="color: var(--primary);">🌿 1-Minute Reset Challenge</label>
         <div class="challenge-text" id="challenge-text">Loading today's mini challenge...</div>
         <button id="complete-challenge-btn" style="padding: 7px; font-size: 0.82rem; margin-top: 2px;">Done! (+10 XP)</button>
       </div>
 
-      <!-- Module 4: Recent History -->
       <div class="module-card history-box" id="mod-history" style="background: #f1f5f9;">
         <label style="margin-bottom: 3px; color: var(--primary); font-size: 0.75rem;">📜 Recent Wellness History</label>
         <div id="wellness-history-list" style="font-size: 0.78rem; color: var(--text-muted);">Loading history...</div>
@@ -390,23 +463,28 @@
     <button id="logout-btn" class="secondary-btn" style="margin-top: 14px; font-size: 0.85rem; padding: 9px;">Log Out</button>
   </div>
 
-  <!-- CHAT WIDGET -->
+  <!-- CHAT WIDGET (Supports Free Trial Tour & Full Logged-In Mode) -->
   <div class="chat-widget minimized hidden" id="chatbot-container">
     <div class="chat-header" id="chat-header-toggle">
-      <span>💬 StudySync AI</span>
+      <span id="chat-header-title">💬 StudySync AI</span>
       <div class="chat-header-actions">
         <button class="window-btn" id="fullscreen-btn" title="Toggle Full Screen">⛶</button>
         <button class="window-btn" id="minimize-btn" title="Minimize">_</button>
       </div>
     </div>
+
     <div class="chat-body" style="display: flex; flex-direction: column; height: 100%;">
+      <div class="trial-banner hidden" id="trial-banner">
+        ✨ Free Tour Mode: <b id="trial-remaining-text">3 free chats left</b> • <span class="toggle-link" id="trial-login-link">Log in for unlimited</span>
+      </div>
+
       <div class="quick-chips">
         <span class="chip" onclick="sendQuick('Make my study timetable')">📅 Study Plan</span>
         <span class="chip" onclick="sendQuick('I am feeling stressed and overwhelmed')">🧘 Stress Help</span>
         <span class="chip" onclick="sendFlexibleTestQuery()">🎯 Test Prep Plan</span>
       </div>
       
-      <div style="padding: 4px 10px; background: #f1f5f9; border-bottom: 1px solid var(--border); flex-shrink: 0;">
+      <div id="past-topics-wrapper" style="padding: 4px 10px; background: #f1f5f9; border-bottom: 1px solid var(--border); flex-shrink: 0;">
         <span class="history-toggle-link" id="toggle-past-topics">📂 View Past Discussed Topics</span>
         <div class="past-topics-box hidden" id="past-topics-list">No topics saved yet.</div>
       </div>
@@ -443,12 +521,90 @@
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    let currentUserData = { name: "Student", ageGroup: "16-17", gender: "Student", mood: "Stressed / Overwhelmed", sleep: "5-6 hours" };
+    const GUEST_PROFILE = { name: "Guest", ageGroup: "Student", gender: "Trial", mood: "Calm & Focused", sleep: "6-7 hours" };
+    let currentUserData = { ...GUEST_PROFILE };
+    let isLoggedInUser = false;
+    let isTrialActive = false;
+
+    const MAX_TRIAL_CHATS = 3;
+    let trialChatsUsed = 0;
+
     let discussedTopics = JSON.parse(localStorage.getItem('studysync_topics') || '[]');
     let xp = Number(localStorage.getItem('studysync_xp') || '140');
     document.getElementById('xp-count').textContent = `${xp} XP`;
 
-    // DYNAMIC VIBE ENGINE (Theme + Quote + Mini-Challenge + Module Shuffle)
+    // Views
+    const introCard = document.getElementById('intro-card');
+    const authCard = document.getElementById('auth-card');
+    const dashboardCard = document.getElementById('dashboard-card');
+    const chatbotContainer = document.getElementById('chatbot-container');
+    const trialBanner = document.getElementById('trial-banner');
+    const trialRemainingText = document.getElementById('trial-remaining-text');
+    const pastTopicsWrapper = document.getElementById('past-topics-wrapper');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+
+    function updateTrialBanner() {
+      const left = Math.max(0, MAX_TRIAL_CHATS - trialChatsUsed);
+      trialRemainingText.textContent = left === 1 ? "1 free chat left" : `${left} free chats left`;
+    }
+
+    function openAuthScreen(showRegisterMode = false) {
+      isTrialActive = false;
+      introCard.classList.add('hidden');
+      dashboardCard.classList.add('hidden');
+      authCard.classList.remove('hidden');
+      if (!isLoggedInUser) {
+        chatbotContainer.classList.add('hidden');
+        chatbotContainer.classList.remove('fullscreen');
+      }
+      if (showRegisterMode) {
+        loginSection.classList.add('hidden');
+        registerSection.classList.remove('hidden');
+      } else {
+        registerSection.classList.add('hidden');
+        loginSection.classList.remove('hidden');
+      }
+      errorMsg.style.display = 'none';
+    }
+
+    function startFreeTrialTour() {
+      if (isLoggedInUser) return;
+      isTrialActive = true;
+      currentUserData = { ...GUEST_PROFILE };
+      trialChatsUsed = 0;
+      updateTrialBanner();
+
+      introCard.classList.add('hidden');
+      authCard.classList.add('hidden');
+      dashboardCard.classList.add('hidden');
+
+      trialBanner.classList.remove('hidden');
+      pastTopicsWrapper.classList.add('hidden');
+      document.getElementById('chat-header-title').textContent = "💬 StudySync AI (Free Tour)";
+
+      chatMessages.innerHTML = `<div class="message bot">Welcome to the StudySync Free Tour! 👋 Try asking for a study plan, stress reset, or test prep tip (3 free chats included).</div>`;
+      chatInput.disabled = false;
+      document.getElementById('chat-send-btn').disabled = false;
+
+      chatbotContainer.classList.remove('hidden');
+      chatbotContainer.classList.remove('minimized');
+      chatbotContainer.classList.add('fullscreen');
+    }
+
+    document.getElementById('start-free-trial-btn').onclick = startFreeTrialTour;
+    document.getElementById('try-trial-from-auth').onclick = startFreeTrialTour;
+    document.getElementById('go-to-auth-btn').onclick = () => openAuthScreen(false);
+    document.getElementById('back-to-intro').onclick = () => {
+      authCard.classList.add('hidden');
+      introCard.classList.remove('hidden');
+    };
+    document.getElementById('trial-login-link').onclick = (e) => {
+      e.preventDefault();
+      openAuthScreen(false);
+    };
+
+    // DYNAMIC VIBE ENGINE
     const themes = ["", "mint", "sunset", "ocean"];
     const vibeQuotes = [
       "💡 'Small daily progress adds up to big results.'",
@@ -472,7 +628,6 @@
       document.getElementById('vibe-banner').textContent = vibeQuotes[Math.floor(Math.random() * vibeQuotes.length)];
       document.getElementById('challenge-text').textContent = miniChallenges[Math.floor(Math.random() * miniChallenges.length)];
 
-      // Shuffle dashboard module cards so the layout feels fresh on every visit/click
       const container = document.getElementById('modules-container');
       const cards = Array.from(container.children);
       for (let i = cards.length - 1; i > 0; i--) {
@@ -485,7 +640,6 @@
     document.getElementById('refresh-vibe-btn').onclick = refreshVibe;
     refreshVibe();
 
-    // Mini-Challenge XP
     document.getElementById('complete-challenge-btn').onclick = () => {
       xp += 10;
       localStorage.setItem('studysync_xp', String(xp));
@@ -493,7 +647,7 @@
       document.getElementById('challenge-text').textContent = miniChallenges[Math.floor(Math.random() * miniChallenges.length)];
     };
 
-    // Interactive Pomodoro Timer
+    // POMODORO TIMER
     let timerSeconds = 25 * 60;
     let timerInterval = null;
     const timerDisplay = document.getElementById('timer-display');
@@ -538,7 +692,6 @@
     };
 
     // CHAT WIDGET TOGGLES
-    const chatbotContainer = document.getElementById('chatbot-container');
     const minimizeBtn = document.getElementById('minimize-btn');
     const fullscreenBtn = document.getElementById('fullscreen-btn');
     const chatHeaderToggle = document.getElementById('chat-header-toggle');
@@ -577,6 +730,7 @@
     };
 
     function saveTopic(topicText) {
+      if (!isLoggedInUser) return;
       if (!discussedTopics.includes(topicText)) {
         discussedTopics.unshift(topicText);
         if (discussedTopics.length > 8) discussedTopics.pop();
@@ -597,7 +751,6 @@
 
     // VOICE ASSISTANT
     const voiceBtn = document.getElementById('voice-btn');
-    const chatInput = document.getElementById('chat-input');
 
     function speakText(text) {
       if ('speechSynthesis' in window) {
@@ -616,6 +769,10 @@
       recognition.lang = 'en-IN';
 
       voiceBtn.onclick = () => {
+        if (!isLoggedInUser && trialChatsUsed >= MAX_TRIAL_CHATS) {
+          openAuthScreen(false);
+          return;
+        }
         voiceBtn.textContent = '🔴';
         recognition.start();
       };
@@ -632,8 +789,6 @@
     }
 
     // AUTH LOGIC
-    const authCard = document.getElementById('auth-card');
-    const dashboardCard = document.getElementById('dashboard-card');
     const loginSection = document.getElementById('login-section');
     const registerSection = document.getElementById('register-section');
     const errorMsg = document.getElementById('auth-error');
@@ -724,7 +879,7 @@
       const sub1 = subjects[0] || "your target subject";
 
       if (text.match(/^(hi|hello|hey|namaste)\b/)) {
-        return `Hey ${name}! I see your last check-in was "${mood}" (${sleep}). What do you want to tackle first today?`;
+        return `Hey ${name}! I see your current check-in context is "${mood}" (${sleep}). What do you want to tackle first today?`;
       }
 
       if (text.includes("test prep") || text.includes("exam") || text.includes("test") || text.includes("sprint")) {
@@ -732,17 +887,43 @@
       }
 
       if (text.includes("timetable") || text.includes("schedule") || text.includes("plan") || text.includes("study")) {
-        return `📚 Gentle Study Block (${sub1})\n\n• Block 1 (25 mins): Read summary & solve 3 easy problems.\n• Break (5–10 mins): Step away and stretch.\n\nYou can run the Focus Timer on the dashboard right alongside this!`;
+        return `📚 Gentle Study Block (${sub1})\n\n• Block 1 (25 mins): Read summary & solve 3 easy problems.\n• Break (5–10 mins): Step away and stretch.\n\nOnce logged in, you can also run the Focus Timer and save daily mood check-ins!`;
       }
 
-      return `Got it, ${name}. Keeping your check-in (${mood}, ${sleep}) in mind, would you like a quick 25-min study block or a flexible 7-day test plan?`;
+      return `Got it, ${name}. Keeping your context (${mood}, ${sleep}) in mind, would you like a quick 25-min study block or a flexible 7-day test plan?`;
+    }
+
+    function showTrialLimitPrompt() {
+      chatInput.disabled = true;
+      document.getElementById('chat-send-btn').disabled = true;
+      updateTrialBanner();
+
+      const promptDiv = document.createElement('div');
+      promptDiv.className = 'message bot';
+      promptDiv.innerHTML = `You've used all ${MAX_TRIAL_CHATS} free tour chats! 🌟<div class="trial-cta-box"><strong>Unlock unlimited chats & wellness tracking</strong><br>Log in or register to keep your mood logs, XP streaks, and past topics.<br><button type="button" id="inline-trial-auth-btn">Log In / Sign Up Free</button></div>`;
+      chatMessages.appendChild(promptDiv);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      const inlineBtn = promptDiv.querySelector('#inline-trial-auth-btn');
+      if (inlineBtn) inlineBtn.onclick = () => openAuthScreen(false);
     }
 
     function handleUserMessage(text) {
-      const chatMessages = document.getElementById('chat-messages');
       if (!chatMessages) return;
 
-      saveTopic(text.length > 25 ? text.substring(0, 25) + '...' : text);
+      if (!isLoggedInUser) {
+        if (!isTrialActive) {
+          startFreeTrialTour();
+        }
+        if (trialChatsUsed >= MAX_TRIAL_CHATS) {
+          showTrialLimitPrompt();
+          return;
+        }
+        trialChatsUsed++;
+        updateTrialBanner();
+      } else {
+        saveTopic(text.length > 25 ? text.substring(0, 25) + '...' : text);
+      }
 
       const userDiv = document.createElement('div');
       userDiv.className = 'message user';
@@ -761,6 +942,10 @@
         botDiv.textContent = reply;
         chatMessages.scrollTop = chatMessages.scrollHeight;
         speakText(reply);
+
+        if (!isLoggedInUser && trialChatsUsed >= MAX_TRIAL_CHATS) {
+          setTimeout(showTrialLimitPrompt, 450);
+        }
       }, 400);
     }
 
@@ -782,6 +967,15 @@
 
     onAuthStateChanged(auth, async (user) => {
       if (user) {
+        isLoggedInUser = true;
+        isTrialActive = false;
+        chatInput.disabled = false;
+        document.getElementById('chat-send-btn').disabled = false;
+        trialBanner.classList.add('hidden');
+        pastTopicsWrapper.classList.remove('hidden');
+        document.getElementById('chat-header-title').textContent = "💬 StudySync AI";
+
+        introCard.classList.add('hidden');
         authCard.classList.add('hidden');
         dashboardCard.classList.remove('hidden');
         chatbotContainer.classList.remove('hidden');
@@ -799,9 +993,15 @@
         }
         loadWellnessHistory(user.uid);
       } else {
-        authCard.classList.remove('hidden');
+        isLoggedInUser = false;
+        currentUserData = { ...GUEST_PROFILE };
         dashboardCard.classList.add('hidden');
-        chatbotContainer.classList.add('hidden');
+        if (!isTrialActive) {
+          authCard.classList.add('hidden');
+          introCard.classList.remove('hidden');
+          chatbotContainer.classList.add('hidden');
+          chatbotContainer.classList.remove('fullscreen');
+        }
       }
     });
   </script>
