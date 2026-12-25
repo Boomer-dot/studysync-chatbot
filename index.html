@@ -145,9 +145,48 @@
       font-size: 0.8rem;
       text-align: left;
       line-height: 1.45;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-weight: 600;
     }
+    .sample-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .sample-box-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .sample-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+    .sample-btn {
+      margin: 0;
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      border-radius: 10px;
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      text-align: left;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .sample-btn:hover {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--primary);
+    }
+
     .intro-actions {
       display: flex;
       flex-direction: column;
@@ -337,9 +376,22 @@
       flex-shrink: 0;
     }
 
-    .chat-header { background: var(--primary); color: white; padding: 12px 16px; font-weight: 700; font-size: 0.95rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; flex-shrink: 0; }
-    .chat-header-actions { display: flex; gap: 8px; align-items: center; }
+    .chat-header { background: var(--primary); color: white; padding: 12px 16px; font-weight: 700; font-size: 0.92rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; flex-shrink: 0; gap: 8px; }
+    .chat-header-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
     .window-btn { background: rgba(255,255,255,0.25); border: none; color: white; border-radius: 50%; width: 26px; height: 26px; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0; }
+    .trial-top-login-btn {
+      width: auto;
+      margin: 0;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      border-radius: 14px;
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .trial-top-login-btn:hover { filter: brightness(0.95); }
 
     .quick-chips { display: flex; gap: 6px; padding: 8px 12px; background: #f8fafc; overflow-x: auto; border-bottom: 1px solid var(--border); flex-shrink: 0; }
     .chip { background: white; color: var(--primary); border: 1px solid var(--border); border-radius: 14px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; white-space: nowrap; font-weight: 700; }
@@ -388,11 +440,21 @@
     </div>
 
     <div class="how-it-works">
-      How to explore: Try the 3-chat Free Tour & quick test prompts first, or Log In / Sign Up to save your daily mood/sleep logs, XP, and topics.
+      How to explore: Try a one-click sample scenario below (3 free tour chats), or Log In / Sign Up to save your daily mood/sleep logs, XP, and topics.
+    </div>
+
+    <div class="sample-box">
+      <span class="sample-box-title">🧪 Click a Sample Test Scenario (Free Tour)</span>
+      <div class="sample-grid">
+        <button type="button" class="sample-btn" onclick="runSampleScenario('I am doing self study and need a 1-hour math timetable')">📘 Self-Study Math Plan</button>
+        <button type="button" class="sample-btn" onclick="runSampleScenario('I am stressed out before my physics test and crying 😭')">💙 Stress & Cry Comfort</button>
+        <button type="button" class="sample-btn" onclick="runSampleScenario('I need a 7-day test prep plan for my upcoming exam')">🎯 7-Day Test Prep</button>
+        <button type="button" class="sample-btn" onclick="runSampleScenario('Help me brainstorm and visualize a quick chapter summary')">💡 Visual Idea Spark</button>
+      </div>
     </div>
 
     <div class="intro-actions">
-      <button id="start-free-trial-btn">✨ Start Free Chatbot Tour & Test (3 Chats)</button>
+      <button id="start-free-trial-btn">✨ Start Blank Free Tour (3 Chats)</button>
       <button id="go-to-auth-btn" class="secondary-btn">Log In or Create Account</button>
     </div>
   </div>
@@ -500,8 +562,9 @@
     <div class="chat-header" id="chat-header-toggle">
       <span id="chat-header-title">💬 StudySync AI</span>
       <div class="chat-header-actions">
-        <button class="window-btn" id="fullscreen-btn" title="Toggle Full Screen">⛶</button>
-        <button class="window-btn" id="minimize-btn" title="Minimize">_</button>
+        <button type="button" class="trial-top-login-btn hidden" id="header-login-btn">Log In</button>
+        <button type="button" class="window-btn" id="fullscreen-btn" title="Toggle Full Screen">⛶</button>
+        <button type="button" class="window-btn" id="minimize-btn" title="Minimize">_</button>
       </div>
     </div>
 
@@ -575,6 +638,9 @@
     const pastTopicsWrapper = document.getElementById('past-topics-wrapper');
     const chatMessages = document.getElementById('chat-messages');
     const chatInput = document.getElementById('chat-input');
+    const minimizeBtn = document.getElementById('minimize-btn');
+    const fullscreenBtn = document.getElementById('fullscreen-btn');
+    const headerLoginBtn = document.getElementById('header-login-btn');
 
     function updateTrialBanner() {
       const left = Math.max(0, MAX_TRIAL_CHATS - trialChatsUsed);
@@ -600,33 +666,47 @@
       errorMsg.style.display = 'none';
     }
 
-    function startFreeTrialTour() {
+    function startFreeTrialTour(resetMessages = true) {
       if (isLoggedInUser) return;
       isTrialActive = true;
       currentUserData = { ...GUEST_PROFILE };
-      trialChatsUsed = 0;
+      if (resetMessages) {
+        trialChatsUsed = 0;
+        chatMessages.innerHTML = `<div class="message bot">Welcome to the StudySync Free Tour! 👋 Tap a quick chip below or type a prompt to test how I respond (3 free chats included).</div>`;
+      }
       updateTrialBanner();
 
-      introCard.classList.add('hidden');
+      introCard.classList.remove('hidden');
       authCard.classList.add('hidden');
       dashboardCard.classList.add('hidden');
 
       trialBanner.classList.remove('hidden');
       pastTopicsWrapper.classList.add('hidden');
-      document.getElementById('chat-header-title').textContent = "💬 StudySync AI (Free Tour)";
+      minimizeBtn.classList.add('hidden');
+      headerLoginBtn.classList.remove('hidden');
+      document.getElementById('chat-header-title').textContent = "💬 StudySync Free Tour";
 
-      chatMessages.innerHTML = `<div class="message bot">Welcome to the StudySync Free Tour! 👋 Tap a test chip below or type a prompt to try how I respond (3 free chats included).</div>`;
-      chatInput.disabled = false;
-      document.getElementById('chat-send-btn').disabled = false;
+      const limitReached = trialChatsUsed >= MAX_TRIAL_CHATS;
+      chatInput.disabled = limitReached;
+      document.getElementById('chat-send-btn').disabled = limitReached;
 
       chatbotContainer.classList.remove('hidden');
       chatbotContainer.classList.remove('minimized');
       chatbotContainer.classList.add('fullscreen');
     }
 
-    document.getElementById('start-free-trial-btn').onclick = startFreeTrialTour;
-    document.getElementById('try-trial-from-auth').onclick = startFreeTrialTour;
+    window.runSampleScenario = (promptText) => {
+      startFreeTrialTour(true);
+      setTimeout(() => handleUserMessage(promptText), 120);
+    };
+
+    document.getElementById('start-free-trial-btn').onclick = () => startFreeTrialTour(true);
+    document.getElementById('try-trial-from-auth').onclick = () => startFreeTrialTour(true);
     document.getElementById('go-to-auth-btn').onclick = () => openAuthScreen(false);
+    headerLoginBtn.onclick = (e) => {
+      e.stopPropagation();
+      openAuthScreen(false);
+    };
     document.getElementById('back-to-intro').onclick = () => {
       authCard.classList.add('hidden');
       introCard.classList.remove('hidden');
@@ -636,7 +716,7 @@
       openAuthScreen(false);
     };
 
-    // DYNAMIC VIBE ENGINE (Accessible palettes + Idea & Reset prompts)
+    // DYNAMIC VIBE ENGINE
     const themes = ["", "mint", "sunset", "ocean"];
     const vibeQuotes = [
       "💡 'Small daily progress adds up to big results.'",
@@ -724,18 +804,23 @@
     };
 
     // CHAT WIDGET TOGGLES
-    const minimizeBtn = document.getElementById('minimize-btn');
-    const fullscreenBtn = document.getElementById('fullscreen-btn');
     const chatHeaderToggle = document.getElementById('chat-header-toggle');
 
     minimizeBtn.onclick = (e) => {
       e.stopPropagation();
+      if (!isLoggedInUser) return;
       chatbotContainer.classList.add('minimized');
       chatbotContainer.classList.remove('fullscreen');
     };
 
     fullscreenBtn.onclick = (e) => {
       e.stopPropagation();
+      if (!isLoggedInUser) {
+        chatbotContainer.classList.remove('minimized');
+        chatbotContainer.classList.add('fullscreen');
+        introCard.classList.remove('hidden');
+        return;
+      }
       if (chatbotContainer.classList.contains('fullscreen')) {
         chatbotContainer.classList.remove('fullscreen');
         chatbotContainer.classList.add('minimized');
@@ -746,6 +831,10 @@
     };
 
     chatHeaderToggle.onclick = (e) => {
+      if (!isLoggedInUser) {
+        introCard.classList.remove('hidden');
+        return;
+      }
       if (chatbotContainer.classList.contains('minimized')) {
         e.stopPropagation();
         chatbotContainer.classList.remove('minimized');
@@ -936,7 +1025,7 @@
 
       const promptDiv = document.createElement('div');
       promptDiv.className = 'message bot';
-      promptDiv.innerHTML = `You've used all ${MAX_TRIAL_CHATS} free tour chats! 🌟<div class="trial-cta-box"><strong>Unlock unlimited chats & wellness tracking</strong><br>Log in or register to keep your mood logs, XP streaks, and past topics.<br><button type="button" id="inline-trial-auth-btn">Log In / Sign Up Free</button></div>`;
+      promptDiv.innerHTML = `You've used all ${MAX_TRIAL_CHATS} free tour chats! 🌟 Would you like to log in now to unlock unlimited chats, mood/sleep check-ins, XP streaks, and saved topics?<div class="trial-cta-box"><strong>Ready to continue with StudySync?</strong><br>Log in or create an account to save your progress.<br><button type="button" id="inline-trial-auth-btn">Yes, Log In / Sign Up</button></div>`;
       chatMessages.appendChild(promptDiv);
       chatMessages.scrollTop = chatMessages.scrollHeight;
 
@@ -949,7 +1038,7 @@
 
       if (!isLoggedInUser) {
         if (!isTrialActive) {
-          startFreeTrialTour();
+          startFreeTrialTour(true);
         }
         if (trialChatsUsed >= MAX_TRIAL_CHATS) {
           showTrialLimitPrompt();
@@ -1009,6 +1098,8 @@
         document.getElementById('chat-send-btn').disabled = false;
         trialBanner.classList.add('hidden');
         pastTopicsWrapper.classList.remove('hidden');
+        minimizeBtn.classList.remove('hidden');
+        headerLoginBtn.classList.add('hidden');
         document.getElementById('chat-header-title').textContent = "💬 StudySync AI";
 
         introCard.classList.add('hidden');
