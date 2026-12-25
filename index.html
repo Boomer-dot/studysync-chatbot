@@ -6,38 +6,38 @@
   <title>StudySync — Personalized Academic & Wellness Companion</title>
   <style>
     :root {
-      --primary: #4f46e5;
-      --primary-hover: #4338ca;
+      --primary: #3730a3;
+      --primary-hover: #312e81;
       --accent: #e0e7ff;
-      --accent-text: #312e81;
+      --accent-text: #1e1b4b;
       --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
       --card-bg: #ffffff;
       --text-main: #0f172a;
-      --text-muted: #64748b;
-      --border: #e2e8f0;
+      --text-muted: #475569;
+      --border: #cbd5e1;
     }
 
     body[data-theme="mint"] {
-      --primary: #0d9488;
-      --primary-hover: #0f766e;
+      --primary: #0f766e;
+      --primary-hover: #115e59;
       --accent: #ccfbf1;
-      --accent-text: #134e4a;
+      --accent-text: #042f2e;
       --bg-gradient: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
     }
 
     body[data-theme="sunset"] {
-      --primary: #ea580c;
-      --primary-hover: #c2410c;
+      --primary: #c2410c;
+      --primary-hover: #9a3412;
       --accent: #ffedd5;
-      --accent-text: #7c2d12;
+      --accent-text: #431407;
       --bg-gradient: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
     }
 
     body[data-theme="ocean"] {
-      --primary: #0284c7;
-      --primary-hover: #0369a1;
+      --primary: #0369a1;
+      --primary-hover: #075985;
       --accent: #e0f2fe;
-      --accent-text: #0c4a6e;
+      --accent-text: #082f49;
       --bg-gradient: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
     }
 
@@ -61,7 +61,7 @@
       padding: 24px 26px;
       border-radius: 22px;
       box-shadow: 0 20px 30px -10px rgba(15, 23, 42, 0.08);
-      max-width: 480px;
+      max-width: 500px;
       width: 100%;
       text-align: center;
       border: 1px solid rgba(255, 255, 255, 0.9);
@@ -85,15 +85,15 @@
       color: var(--accent-text);
       border-radius: 20px;
       font-weight: 700;
-      border: none;
+      border: 1px solid var(--border);
       cursor: pointer;
     }
-    .refresh-vibe-btn:hover { filter: brightness(0.95); }
+    .refresh-vibe-btn:hover { filter: brightness(0.96); }
 
-    h1 { color: var(--primary); margin: 0; font-size: 1.8rem; font-weight: 800; }
-    .subtitle { color: var(--text-muted); font-size: 0.9rem; margin: 6px 0 18px 0; line-height: 1.45; }
+    h1 { color: var(--primary); margin: 0; font-size: 1.85rem; font-weight: 800; }
+    .subtitle { color: var(--text-muted); font-size: 0.92rem; margin: 8px 0 16px 0; line-height: 1.5; }
 
-    /* INTRO LANDING STYLES */
+    /* EXTENDED INTRO LANDING STYLES */
     .intro-badge {
       display: inline-block;
       background: var(--accent);
@@ -104,26 +104,49 @@
       font-weight: 700;
       margin-bottom: 10px;
     }
+    .intro-story {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 12px;
+      text-align: left;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #1e293b;
+      margin-bottom: 14px;
+    }
     .feature-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       text-align: left;
-      margin: 16px 0 20px 0;
+      margin: 12px 0 16px 0;
     }
     .feature-item {
       background: #f8fafc;
       border: 1px solid var(--border);
       padding: 11px 13px;
       border-radius: 14px;
-      font-size: 0.85rem;
-      line-height: 1.4;
+      font-size: 0.84rem;
+      line-height: 1.42;
+      color: #334155;
     }
     .feature-item strong {
       display: block;
       color: var(--text-main);
-      margin-bottom: 2px;
-      font-size: 0.9rem;
+      margin-bottom: 3px;
+      font-size: 0.88rem;
+    }
+    .how-it-works {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      text-align: left;
+      line-height: 1.45;
+      margin-bottom: 16px;
+      font-weight: 600;
     }
     .intro-actions {
       display: flex;
@@ -133,7 +156,7 @@
     .trial-banner {
       background: #eef2ff;
       border: 1px solid #c7d2fe;
-      color: #312e81;
+      color: #1e1b4b;
       padding: 7px 10px;
       font-size: 0.76rem;
       font-weight: 600;
@@ -167,6 +190,7 @@
       box-sizing: border-box;
       outline: none;
       background: #f8fafc;
+      color: var(--text-main);
     }
     input:focus, select:focus { border-color: var(--primary); background: #fff; }
 
@@ -188,14 +212,14 @@
 
     .secondary-btn {
       background: #e2e8f0;
-      color: #334155;
+      color: #1e293b;
     }
     .secondary-btn:hover { background: #cbd5e1; }
 
     .toggle-text { margin-top: 14px; font-size: 0.85rem; color: var(--text-muted); }
     .toggle-link { color: var(--primary); font-weight: 700; cursor: pointer; text-decoration: none; }
     .toggle-link:hover { text-decoration: underline; }
-    .error-msg { color: #ef4444; background: #fef2f2; padding: 8px; border-radius: 8px; font-size: 0.82rem; margin-top: 10px; display: none; }
+    .error-msg { color: #b91c1c; background: #fef2f2; padding: 8px; border-radius: 8px; font-size: 0.82rem; margin-top: 10px; display: none; }
     .hidden { display: none !important; }
 
     .profile-pill { display: inline-block; background: var(--accent); color: var(--accent-text); padding: 4px 12px; border-radius: 20px; font-size: 0.76rem; font-weight: 700; margin-bottom: 10px; }
@@ -318,7 +342,7 @@
     .window-btn { background: rgba(255,255,255,0.25); border: none; color: white; border-radius: 50%; width: 26px; height: 26px; font-size: 0.75rem; cursor: pointer; display: flex; align-items: center; justify-content: center; margin: 0; padding: 0; }
 
     .quick-chips { display: flex; gap: 6px; padding: 8px 12px; background: #f8fafc; overflow-x: auto; border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .chip { background: white; color: var(--primary); border: 1px solid var(--accent); border-radius: 14px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; white-space: nowrap; font-weight: 700; }
+    .chip { background: white; color: var(--primary); border: 1px solid var(--border); border-radius: 14px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; white-space: nowrap; font-weight: 700; }
     .chip:hover { background: var(--primary); color: white; }
 
     .chat-messages { height: 280px; overflow-y: auto; padding: 14px; font-size: 0.9rem; background: #fafaf9; display: flex; flex-direction: column; gap: 10px; text-align: left; }
@@ -329,7 +353,7 @@
     .chat-input-area { display: flex; padding: 12px; background: white; border-top: 1px solid var(--border); gap: 8px; align-items: center; flex-shrink: 0; }
     .chat-input-area input { border: 1px solid var(--border); padding: 11px; font-size: 0.9rem; border-radius: 10px; outline: none; flex: 1; background: #f8fafc; }
     
-    .voice-btn { background: var(--accent); color: var(--primary); border: 1px solid var(--accent); border-radius: 10px; width: 42px; height: 42px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin: 0; padding: 0; }
+    .voice-btn { background: var(--accent); color: var(--primary); border: 1px solid var(--border); border-radius: 10px; width: 42px; height: 42px; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin: 0; padding: 0; }
     .chat-input-area button.send-btn { width: 65px; margin-top: 0; padding: 11px; font-size: 0.9rem; border-radius: 10px; flex-shrink: 0; }
 
     .history-toggle-link { font-size: 0.78rem; color: var(--primary); cursor: pointer; text-decoration: underline; margin-top: 4px; display: inline-block; }
@@ -338,29 +362,37 @@
 </head>
 <body>
 
-  <!-- 1. INTRODUCTION LANDING CARD (Shown first before login/signup) -->
+  <!-- 1. EXTENDED INTRODUCTION LANDING CARD -->
   <div class="card" id="intro-card">
     <div class="intro-badge">Student Study & Wellness Companion</div>
     <h1>StudySync</h1>
-    <p class="subtitle">A calmer, smarter space to plan your studies, check in with your mood and sleep, and stay consistent without burning out.</p>
+    <p class="subtitle">A supportive, accessible study space designed around how you actually feel, sleep, and learn—without clutter or API key friction.</p>
+
+    <div class="intro-story">
+      <strong>Why we built StudySync:</strong> Preparing for school tests, tuitions, coaching, or self-study often gets overwhelming when schedules ignore your energy and stress levels. StudySync brings calm planning, emotional support, and focus tools together in one place.
+    </div>
 
     <div class="feature-list">
       <div class="feature-item">
-        <strong>1. Mood & Sleep-Aware Study Plans</strong>
-        Adjusts study blocks and exam prep around how rested or overwhelmed you actually feel.
+        <strong>1. Inclusive & Readable Experience</strong>
+        Designed with clear visual contrast, plain-language structure, and easy controls so every student can navigate comfortably on mobile or desktop.
       </div>
       <div class="feature-item">
-        <strong>2. Interactive Focus & Reset Tools</strong>
-        Built-in Pomodoro timer, 1-minute resets, XP/streaks, and a fresh dynamic vibe every visit.
+        <strong>2. Idea Sparks & Visual Study Blocks</strong>
+        Turn vague chapter goals or test stress into clear, step-by-step study blocks and quick visual takeaways instead of staring at a blank page.
       </div>
       <div class="feature-item">
-        <strong>3. Voice & Topic Memory</strong>
-        Speak or type naturally, revisit discussed topics easily, and start right away with zero API keys.
+        <strong>3. Dynamic Focus, Streaks & Voice Companion</strong>
+        Refresh themes and quotes, run a 25-minute timer, try 1-minute resets, track XP and past topics, and use voice input/read-aloud when typing feels tiring.
       </div>
     </div>
 
+    <div class="how-it-works">
+      How to explore: Try the 3-chat Free Tour & quick test prompts first, or Log In / Sign Up to save your daily mood/sleep logs, XP, and topics.
+    </div>
+
     <div class="intro-actions">
-      <button id="start-free-trial-btn">✨ Take a Free Chatbot Tour (3 Chats)</button>
+      <button id="start-free-trial-btn">✨ Start Free Chatbot Tour & Test (3 Chats)</button>
       <button id="go-to-auth-btn" class="secondary-btn">Log In or Create Account</button>
     </div>
   </div>
@@ -463,7 +495,7 @@
     <button id="logout-btn" class="secondary-btn" style="margin-top: 14px; font-size: 0.85rem; padding: 9px;">Log Out</button>
   </div>
 
-  <!-- CHAT WIDGET (Supports Free Trial Tour & Full Logged-In Mode) -->
+  <!-- CHAT WIDGET -->
   <div class="chat-widget minimized hidden" id="chatbot-container">
     <div class="chat-header" id="chat-header-toggle">
       <span id="chat-header-title">💬 StudySync AI</span>
@@ -475,13 +507,14 @@
 
     <div class="chat-body" style="display: flex; flex-direction: column; height: 100%;">
       <div class="trial-banner hidden" id="trial-banner">
-        ✨ Free Tour Mode: <b id="trial-remaining-text">3 free chats left</b> • <span class="toggle-link" id="trial-login-link">Log in for unlimited</span>
+        ✨ Free Tour: <b id="trial-remaining-text">3 free chats left</b> • <span class="toggle-link" id="trial-login-link">Log in for unlimited</span>
       </div>
 
       <div class="quick-chips">
         <span class="chip" onclick="sendQuick('Make my study timetable')">📅 Study Plan</span>
         <span class="chip" onclick="sendQuick('I am feeling stressed and overwhelmed')">🧘 Stress Help</span>
         <span class="chip" onclick="sendFlexibleTestQuery()">🎯 Test Prep Plan</span>
+        <span class="chip" onclick="sendQuick('Help me brainstorm and visualize a study summary')">💡 Idea Spark</span>
       </div>
       
       <div id="past-topics-wrapper" style="padding: 4px 10px; background: #f1f5f9; border-bottom: 1px solid var(--border); flex-shrink: 0;">
@@ -494,7 +527,7 @@
       </div>
 
       <div class="chat-input-area">
-        <input type="text" id="chat-input" placeholder="Type or tap mic..." autocomplete="off">
+        <input type="text" id="chat-input" placeholder="Type or tap mic to test..." autocomplete="off">
         <button class="voice-btn" id="voice-btn" title="Tap to Speak">🎙️</button>
         <button id="chat-send-btn" class="send-btn" type="button">Send</button>
       </div>
@@ -533,7 +566,6 @@
     let xp = Number(localStorage.getItem('studysync_xp') || '140');
     document.getElementById('xp-count').textContent = `${xp} XP`;
 
-    // Views
     const introCard = document.getElementById('intro-card');
     const authCard = document.getElementById('auth-card');
     const dashboardCard = document.getElementById('dashboard-card');
@@ -583,7 +615,7 @@
       pastTopicsWrapper.classList.add('hidden');
       document.getElementById('chat-header-title').textContent = "💬 StudySync AI (Free Tour)";
 
-      chatMessages.innerHTML = `<div class="message bot">Welcome to the StudySync Free Tour! 👋 Try asking for a study plan, stress reset, or test prep tip (3 free chats included).</div>`;
+      chatMessages.innerHTML = `<div class="message bot">Welcome to the StudySync Free Tour! 👋 Tap a test chip below or type a prompt to try how I respond (3 free chats included).</div>`;
       chatInput.disabled = false;
       document.getElementById('chat-send-btn').disabled = false;
 
@@ -604,7 +636,7 @@
       openAuthScreen(false);
     };
 
-    // DYNAMIC VIBE ENGINE
+    // DYNAMIC VIBE ENGINE (Accessible palettes + Idea & Reset prompts)
     const themes = ["", "mint", "sunset", "ocean"];
     const vibeQuotes = [
       "💡 'Small daily progress adds up to big results.'",
@@ -616,7 +648,7 @@
     const miniChallenges = [
       "Inhale 4 sec → Hold 4 sec → Exhale 4 sec → Hold 4 sec (repeat 3 times).",
       "Stand up, roll your shoulders back 5 times, and look away from the screen for 20 sec.",
-      "Write down the ONE topic you want to finish today on paper and circle it.",
+      "Sketch a 3-box mind map on paper: Main Concept • Key Formula • 1 Example.",
       "Drink a glass of water and put your phone face-down in another corner for 25 mins."
     ];
 
@@ -862,7 +894,7 @@
       } catch (err) { alert("Error: " + err.message); }
     };
 
-    // EMPATHY-FIRST RESPONSE ENGINE
+    // EMPATHY-FIRST + IDEA SPARK RESPONSE ENGINE
     function generateSmartResponse(input) {
       const text = input.toLowerCase();
       const { name, mood, sleep } = currentUserData;
@@ -876,7 +908,11 @@
       if (text.includes("physic")) subjects.push("Physics");
       if (text.includes("chem")) subjects.push("Chemistry");
       if (text.includes("bio")) subjects.push("Biology");
-      const sub1 = subjects[0] || "your target subject";
+      const sub1 = subjects[0] || "your target topic";
+
+      if (text.includes("idea") || text.includes("brainstorm") || text.includes("visualize") || text.includes("summary")) {
+        return `💡 Visual Concept Spark for ${sub1}\n\n• Box 1 (Core Rule): Write the main definition in your own words.\n• Box 2 (Visual Link): Draw a small diagram, flow arrow, or real-life example.\n• Box 3 (30-Sec Check): Test yourself with 1 question without looking at notes.`;
+      }
 
       if (text.match(/^(hi|hello|hey|namaste)\b/)) {
         return `Hey ${name}! I see your current check-in context is "${mood}" (${sleep}). What do you want to tackle first today?`;
@@ -890,7 +926,7 @@
         return `📚 Gentle Study Block (${sub1})\n\n• Block 1 (25 mins): Read summary & solve 3 easy problems.\n• Break (5–10 mins): Step away and stretch.\n\nOnce logged in, you can also run the Focus Timer and save daily mood check-ins!`;
       }
 
-      return `Got it, ${name}. Keeping your context (${mood}, ${sleep}) in mind, would you like a quick 25-min study block or a flexible 7-day test plan?`;
+      return `Got it, ${name}. Keeping your context (${mood}, ${sleep}) in mind, would you like a quick 25-min study block, a visual summary spark, or a flexible 7-day test plan?`;
     }
 
     function showTrialLimitPrompt() {
